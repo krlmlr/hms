@@ -334,11 +334,16 @@ seq.hms <- function(
   hms(seq(from, to, ...))
 }
 
-# Detects a non-`NULL` `length.out` or `along.with`, also partially matched.
+# Detects a `length.out` or `along.with` that is supplied, also partially matched.
+# An empty argument, as in `length.out = `, is missing and is never forced here.
 has_seq_length <- function(...) {
-  args <- list(...)
-  nms <- names2(args)
+  nms <- names2(substitute(list(...)))[-1]
   is_length <- nms != "" &
     (startsWith("length.out", nms) | startsWith("along.with", nms))
-  any(!map_lgl(args[is_length], is.null))
+  for (i in which(is_length)) {
+    if (!eval(call("missing", as.symbol(paste0("..", i))))) {
+      return(TRUE)
+    }
+  }
+  FALSE
 }
