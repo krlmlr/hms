@@ -81,7 +81,7 @@ vec_cast.hms.character <- function(x, to, ...) {
   # so that every string that parsed before keeps its value.
   # The pattern is strict because `strptime()` ignores trailing characters.
   no_seconds <- is.na(ret) &
-    grepl("^[[:space:]]*[0-9]{1,2}:[0-9]{1,2}[[:space:]]*$", x)
+    grepl("^[[:space:]]*-?[[:space:]]*[0-9]+:[0-9]{1,2}[[:space:]]*$", x)
   if (any(no_seconds)) {
     ret[no_seconds] <- parse_hm(x[no_seconds])
   }

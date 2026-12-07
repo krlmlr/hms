@@ -88,14 +88,23 @@ test_that("coercion in from character keeps existing results", {
   expect_identical(as_hms(character()), hms())
 })
 
+test_that("coercion in from character with more than 24 hours or a sign", {
+  expect_identical(as_hms("25:00:00"), hms(hours = 25))
+  expect_identical(as_hms("25:00"), hms(hours = 25))
+  expect_identical(as_hms("123:45"), hms(minutes = 45, hours = 123))
+  expect_identical(as_hms("-01:00:00"), hms(hours = -1))
+  expect_identical(as_hms("-08:00"), hms(hours = -8))
+  expect_identical(as_hms(" -25:30 "), hms(minutes = -30, hours = -25))
+})
+
 test_that("coercion in from unparseable character fails", {
   expect_snapshot(error = TRUE, {
     as_hms("a")
     as_hms("12")
     as_hms("12:34abc")
     as_hms("12:34.5")
-    as_hms("-08:00")
-    as_hms("25:00")
+    as_hms("+08:00")
+    as_hms("25:00:60")
     as_hms("23:60")
     as_hms(c("12:34", "", "12:34:56", "x"))
   })
