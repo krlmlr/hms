@@ -63,8 +63,7 @@ and formatting.  Can be used as a regular column in a data frame.
 The default method forwards to \code{\link[vctrs:vec_cast]{vec_cast()}}.
 }
 \details{
-In a tibble, a column of \code{hms} values is displayed in a compact form
-that depends on all values in the column.
+In a tibble, a column of \code{hms} values is displayed in a compact form that depends on all values in the column.
 If the hour component of all values is zero, the hours are omitted,
 and minutes and seconds are shown as \verb{05'07"}, not as \code{00:05:07}.
 

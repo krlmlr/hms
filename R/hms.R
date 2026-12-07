@@ -7,8 +7,7 @@ setOldClass(c("hms", "difftime"))
 #' Supports construction from time values, coercion to and from various data types,
 #' and formatting.  Can be used as a regular column in a data frame.
 #'
-#' In a tibble, a column of `hms` values is displayed in a compact form
-#' that depends on all values in the column.
+#' In a tibble, a column of `hms` values is displayed in a compact form that depends on all values in the column.
 #' If the hour component of all values is zero, the hours are omitted,
 #' and minutes and seconds are shown as `05'07"`, not as `00:05:07`.
 #'
