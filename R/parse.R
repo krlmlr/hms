@@ -12,9 +12,9 @@
 #' A leading minus sign gives a negative value, as in `"-01:00:00"`,
 #' and may be separated from the hours by whitespace.
 #' Hours with more than nine digits result in `NA`.
-#' Within this range, the output of [format()] for an hms value is parsed back to that value,
-#' up to the fractional seconds that [format()] rounds.
-#' Minutes and seconds of 60 or more are not supported.
+#' Within this range, the output of [format()] for an hms value is parsed back to that value
+#' if [format()] prints the value exactly.
+#' Minutes and seconds of 60 or more are not reliably supported.
 #' Input that cannot be read as a time results in `NA`.
 #'
 #' Markers of a 12-hour clock such as `"AM"` and `"PM"` are not interpreted.
