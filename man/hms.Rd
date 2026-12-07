@@ -71,10 +71,11 @@ and minutes and seconds are shown as \verb{05'07"}, not as \code{00:05:07}.
 For \code{hms()}, all arguments must have the same length or be \code{NULL}.  Odd combinations
 (e.g., passing only \code{seconds} and \code{hours} but not \code{minutes}) are rejected.
 
-Character vectors must be of the form \code{"HH:MM:SS"}, with optional fractional seconds,
-or \code{"HH:MM"}.
+Character vectors of the form \code{"HH:MM:SS"}, with optional fractional seconds,
+or \code{"HH:MM"} are accepted.
 The hours may exceed 24 and may follow a minus sign.
-Other strings raise an error.
+Text that follows a complete time of the form \code{"HH:MM:SS"} is ignored.
+A string that cannot be read as a time raises an error.
 Use \code{\link[=parse_hms]{parse_hms()}} or \code{\link[=parse_hm]{parse_hm()}} to obtain \code{NA} instead.
 
 For arguments of type \link{POSIXct} and \link{POSIXlt}, \code{as_hms()} does not perform timezone conversion.

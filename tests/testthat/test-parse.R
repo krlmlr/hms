@@ -145,6 +145,8 @@ test_that("parse_hms() and parse_hm() return NA for other input", {
     "25:00:60",
     "25:00:61",
     "25:00:99",
+    "25:00:60.5",
+    "24:00:60",
     "-01:60:00",
     "-01:00:60",
     "00:00:61",
@@ -191,4 +193,40 @@ test_that("parse_hms() and parse_hm() return NA for other input", {
     "a"
   )
   expect_identical(parse_hm(x), hms(rep(NA_real_, length(x))))
+})
+
+test_that("parse_hms() and parse_hm() return NA for too many hour digits", {
+  expect_identical(parse_hms("999999999:59:59"), hms(59, 59, 999999999))
+  expect_identical(parse_hms("-999999999:59:59.5"), hms(-59.5, -59, -999999999))
+  expect_identical(parse_hm("999999999:59"), hms(0, 59, 999999999))
+
+  x <- c(
+    "1234567890:00:00",
+    "-1234567890:00:00",
+    "0000000001:00:00",
+    "12345678901234567890:12:34",
+    paste0(strrep("9", 400), ":00:00"),
+    paste0("-", strrep("9", 400), ":00:00")
+  )
+  expect_identical(parse_hms(x), hms(rep(NA_real_, length(x))))
+  expect_identical(parse_hm(x), hms(rep(NA_real_, length(x))))
+  expect_error(as_hms("1234567890:00:00"), "Lossy cast")
+  expect_error(as_hms(paste0(strrep("9", 400), ":00")), "Lossy cast")
+})
+
+test_that("parse_hms() and parse_hm() read only the strings that failed", {
+  x <- c(NA, "25:00:00", "12:34:56", "x", NA, "-01:30:00", "123:45:06")
+  expect_identical(
+    parse_hms(x),
+    new_hms(c(NA, 90000, 45296, NA, NA, -5400, 445506))
+  )
+  expect_identical(
+    parse_hm(x),
+    new_hms(c(NA, 90000, 45240, NA, NA, -5400, 445500))
+  )
+  expect_identical(
+    as_hms(c(NA, "25:00", "12:34:56", "-01:30")),
+    new_hms(c(NA, 90000, 45296, -5400))
+  )
+  expect_identical(parse_hms(c("x", "y", NA)), hms(rep(NA_real_, 3)))
 })

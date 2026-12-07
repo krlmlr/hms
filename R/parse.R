@@ -11,12 +11,11 @@
 #' so that `"25:00:00"` is parsed as 25 hours.
 #' A leading minus sign gives a negative value, as in `"-01:00:00"`,
 #' and may be separated from the hours by whitespace.
-#' Therefore, the output of [format()] for an hms value is parsed back to that value,
+#' Hours with more than nine digits result in `NA`.
+#' Within this range, the output of [format()] for an hms value is parsed back to that value,
 #' up to the fractional seconds that [format()] rounds.
-#' Minutes of 60 or more result in `NA`.
-#' Seconds of 60 or more are not supported:
-#' they result in `NA`, except for a few values of up to 24 hours that [strptime()] reads.
-#' Other values that do not match the format also result in `NA`.
+#' Minutes and seconds of 60 or more are not supported.
+#' Input that cannot be read as a time results in `NA`.
 #'
 #' Markers of a 12-hour clock such as `"AM"` and `"PM"` are not interpreted.
 #' Text that follows the time is ignored,
@@ -63,17 +62,11 @@ parse_time <- function(x, format) {
   ret <- parse_time_strptime(x, format)
 
   # `strptime()` reads at most 24 hours and no sign.
-  # `format()` pads the hours after the sign if the widths differ.
   # Only strings that it rejects are read a second time,
   # so that every string that it accepts keeps its value.
-  prefix <- regexpr("^[[:space:]]*-?[[:space:]]*[0-9]+:", x)
-  long <- which(is.na(ret) & !is.na(prefix) & prefix != -1L)
-  if (length(long) > 0) {
-    ret[long] <- parse_time_long(
-      x[long],
-      attr(prefix, "match.length")[long],
-      format
-    )
+  failed <- which(is.na(ret) & !is.na(x))
+  if (length(failed) > 0) {
+    ret[failed] <- parse_time_long(x[failed], format)
   }
 
   ret
@@ -92,31 +85,54 @@ parse_time_strptime <- function(x, format) {
   )
 }
 
-# Reads the sign and the hours in the first `prefix_length` characters of `x`,
+# Hours with more digits are not read,
+# so that the hours, the minutes and the seconds are represented exactly together.
+max_hour_digits <- 9L
+
+# Reads the sign and the hours at the start of `x`,
 # and leaves the minutes and the seconds that follow to `strptime()`.
-parse_time_long <- function(x, prefix_length, format) {
+# `format()` pads the hours after the sign if the widths differ.
+parse_time_long <- function(x, format) {
+  out <- rep(NA_real_, length(x))
+
+  sign_rx <- "^[[:space:]]*-?[[:space:]]*"
+  prefix_length <- attr(
+    regexpr(paste0(sign_rx, "[0-9]+:"), x),
+    "match.length"
+  )
+  long <- which(!is.na(prefix_length) & prefix_length > 0L)
+  if (length(long) == 0) {
+    return(new_hms(out))
+  }
+
+  x <- x[long]
+  prefix_length <- prefix_length[long]
+
   prefix <- substr(x, 1L, prefix_length - 1L)
   negative <- grepl("-", prefix, fixed = TRUE)
-  hours <- as.numeric(sub("^[[:space:]]*-?[[:space:]]*", "", prefix))
+  digits <- sub(sign_rx, "", prefix)
+  hours <- as.numeric(digits)
+  hours[nchar(digits) > max_hour_digits] <- NA_real_
 
   rest <- substr(x, prefix_length + 1L, nchar(x))
   seconds <- vec_data(parse_time_strptime(paste0("00:", rest), format))
 
   # `strptime()` reads the 60 of a leap second, and turns larger values into 0.
   if (grepl("%OS", format, fixed = TRUE)) {
-    digits <- regmatches(
-      rest,
-      regexec("^[[:space:]]*[0-9]+:[[:space:]]*([0-9]+)", rest)
+    minutes_rx <- "^[[:space:]]*[0-9]+:[[:space:]]*"
+    upto_length <- attr(
+      regexpr(paste0(minutes_rx, "[0-9]+"), rest),
+      "match.length"
     )
-    too_large <- vapply(
-      digits,
-      function(x) length(x) == 2L && as.numeric(x[[2L]]) >= 60,
-      logical(1)
-    )
+    whole <- sub(minutes_rx, "", substr(rest, 1L, pmax(upto_length, 0L)))
+    too_large <- which(upto_length > 0L & as.numeric(whole) >= 60)
     seconds[too_large] <- NA_real_
   }
 
-  out <- hours * 3600 + seconds
-  out[negative] <- -out[negative]
+  value <- hours * 3600 + seconds
+  value[negative] <- -value[negative]
+  value[!is.finite(value)] <- NA_real_
+
+  out[long] <- value
   new_hms(out)
 }
