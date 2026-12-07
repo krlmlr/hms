@@ -131,13 +131,10 @@ vec_ptype_full.hms <- function(x, ...) {
 #' Text that follows a complete time of the form `"HH:MM:SS"` is ignored.
 #' A string that cannot be read as a time raises an error.
 #' Use [parse_hms()] or [parse_hm()] to obtain `NA` instead.
+#' See [parse_hms()] for input on a 12-hour clock.
 #'
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
-#'
-#' Character vectors are parsed with [parse_hms()],
-#' and a value that cannot be parsed is an error.
-#' See there for the accepted format and for input on a 12-hour clock.
 #'
 #' @rdname hms
 #' @param x An object.
