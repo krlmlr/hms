@@ -23,6 +23,8 @@
 #' To convert such input, parse it with [strptime()],
 #' using the `%I` and `%p` conversion specifications,
 #' and pass the result to [as_hms()].
+#' `%p` matches the AM/PM markers of the current locale (see [strptime()]),
+#' so such input may give `NA` in a locale with other markers.
 #' @param x A character vector
 #' @return An object of class [hms].
 #'
