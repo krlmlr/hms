@@ -128,6 +128,7 @@ vec_ptype_full.hms <- function(x, ...) {
 #'
 #' Character vectors must be of the form `"HH:MM:SS"`, with optional fractional seconds,
 #' or `"HH:MM"`.
+#' The hours may exceed 24 and may follow a minus sign.
 #' Other strings raise an error.
 #' Use [parse_hms()] or [parse_hm()] to obtain `NA` instead.
 #'

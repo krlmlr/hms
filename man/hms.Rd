@@ -73,6 +73,7 @@ For \code{hms()}, all arguments must have the same length or be \code{NULL}.  Od
 
 Character vectors must be of the form \code{"HH:MM:SS"}, with optional fractional seconds,
 or \code{"HH:MM"}.
+The hours may exceed 24 and may follow a minus sign.
 Other strings raise an error.
 Use \code{\link[=parse_hms]{parse_hms()}} or \code{\link[=parse_hm]{parse_hm()}} to obtain \code{NA} instead.
 
