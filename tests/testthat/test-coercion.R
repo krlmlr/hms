@@ -63,3 +63,39 @@ test_that("coercion out", {
   df$b <- hms(hours = df$a)
   expect_identical(df, data.frame(a = 1:3, b = hms(hours = 1:3)))
 })
+
+test_that("coercion in from character without seconds", {
+  expect_identical(as_hms("08:00"), hms(hours = 8))
+  expect_identical(as_hms("8:05"), hms(minutes = 5, hours = 8))
+  expect_identical(as_hms(" 12:34 "), hms(minutes = 34, hours = 12))
+  expect_identical(
+    as_hms(c("12:34", "12:34:56", NA)),
+    hms(c(0, 56, NA), c(34, 34, NA), c(12, 12, NA))
+  )
+  expect_identical(vctrs::vec_cast("12:34", hms()), parse_hm("12:34"))
+
+  x <- hms(1:3)
+  x[2] <- "00:01"
+  expect_identical(x, hms(c(1, 60, 3)))
+})
+
+test_that("coercion in from character keeps existing results", {
+  expect_identical(as_hms("12:34:56.789"), parse_hms("12:34:56.789"))
+  expect_identical(as_hms("8:0:0"), hms(hours = 8))
+  expect_identical(as_hms("08:00:"), hms(hours = 8))
+  expect_identical(as_hms(NA_character_), hms(NA))
+  expect_identical(as_hms(character()), hms())
+})
+
+test_that("coercion in from unparseable character fails", {
+  expect_snapshot(error = TRUE, {
+    as_hms("a")
+    as_hms("12")
+    as_hms("12:34abc")
+    as_hms("12:34.5")
+    as_hms("-08:00")
+    as_hms("25:00")
+    as_hms("23:60")
+    as_hms(c("12:34", "", "12:34:56", "x"))
+  })
+})
