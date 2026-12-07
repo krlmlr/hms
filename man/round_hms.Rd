@@ -19,7 +19,9 @@ floor_hms(x, secs = NULL, digits = NULL)
 \item{x}{A vector of class \link{hms}}
 
 \item{secs}{Multiple of seconds, a positive numeric.
-Values less than one are supported}
+Values less than one are supported.
+An \link{hms} or \link{difftime} object is also accepted
+and converted to seconds according to its units.}
 
 \item{digits}{Number of digits, a whole number.
 Negative numbers are supported,
@@ -35,6 +37,8 @@ Convenience functions to round to a multiple of seconds or digits.
 round_hms(as_hms("12:34:56"), 5)
 round_hms(as_hms("12:34:56"), 60)
 round_hms(as_hms("12:34:56.78"), 0.25)
+round_hms(as_hms("12:34:56"), hms(minutes = 1))
+round_hms(as_hms("12:34:56"), as.difftime(15, units = "mins"))
 round_hms(as_hms("12:34:56.78"), digits = 1)
 round_hms(as_hms("12:34:56.78"), digits = -2)
 trunc_hms(as_hms("12:34:56"), 60)

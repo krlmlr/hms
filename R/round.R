@@ -3,7 +3,9 @@
 #' Convenience functions to round to a multiple of seconds or digits.
 #' @param x A vector of class [hms]
 #' @param secs Multiple of seconds, a positive numeric.
-#'   Values less than one are supported
+#'   Values less than one are supported.
+#'   An [hms] or [difftime] object is also accepted
+#'   and converted to seconds according to its units.
 #' @param digits Number of digits, a whole number.
 #'   Negative numbers are supported,
 #'   see [digits_to_secs()] for how digits map to seconds.
@@ -14,6 +16,8 @@
 #' round_hms(as_hms("12:34:56"), 5)
 #' round_hms(as_hms("12:34:56"), 60)
 #' round_hms(as_hms("12:34:56.78"), 0.25)
+#' round_hms(as_hms("12:34:56"), hms(minutes = 1))
+#' round_hms(as_hms("12:34:56"), as.difftime(15, units = "mins"))
 #' round_hms(as_hms("12:34:56.78"), digits = 1)
 #' round_hms(as_hms("12:34:56.78"), digits = -2)
 round_hms <- function(x, secs = NULL, digits = NULL) {
@@ -56,6 +60,11 @@ secs_or_digits <- function(secs, digits) {
   if (is.null(digits)) {
     if (is.null(secs)) {
       abort("Exactly one of `secs` or `digits` is required.")
+    }
+
+    # Division by a difftime is not defined, convert honoring the units.
+    if (inherits(secs, "difftime")) {
+      secs <- as.numeric(secs, units = "secs")
     }
 
     return(secs)
