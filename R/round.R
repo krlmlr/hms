@@ -4,7 +4,7 @@
 #' @param x A vector of class [hms]
 #' @param secs Multiple of seconds, a positive numeric.
 #'   Values less than one are supported
-#' @param digits Number of digits, a whole number.
+#' @param digits Number of digits, a single whole number.
 #'   Negative numbers are supported,
 #'   see [digits_to_secs()] for how digits map to seconds.
 #' @return The input, rounded or truncated to the nearest multiple of `secs` (or number of `digits`)
@@ -65,7 +65,13 @@ secs_or_digits <- function(secs, digits) {
     abort("Exactly one of `secs` or `digits` is required.")
   }
 
-  digits_to_secs(digits)
+  # Unlike digits_to_secs(), infinite and classed `digits` are passed on,
+  # because the rounding functions have always returned a value for some.
+  if (!is_integerish(digits, n = 1) || is.na(digits)) {
+    abort_digits()
+  }
+
+  digits_to_secs_impl(digits)
 }
 
 #' Convert digits to seconds
@@ -95,9 +101,19 @@ secs_or_digits <- function(secs, digits) {
 #'
 #' Below `-4`, each further step is a factor of 10.
 #'
-#' @param digits Number of digits, a whole number.
+#' @param digits Number of digits, a single whole number.
 #'   Negative numbers are supported.
-#' @return A positive number of seconds.
+#'   Missing and infinite values, vectors of a length other than one
+#'   and classed objects such as factors and dates are an error.
+#' @return A double vector of length one without attributes,
+#'   the number of seconds that corresponds to `digits`.
+#'   The result is `10^-digits` for `digits` of `-1` and above,
+#'   `60` for `-2`, `600` for `-3`,
+#'   and `3600 * 10^(-digits - 4)` for `-4` and below.
+#'   It is positive and finite for `digits` between `-308` and `323`.
+#'   Beyond that range it leaves the range of a double:
+#'   the result is `0` for `digits` of `324` and above
+#'   and `Inf` for `digits` of `-309` and below.
 #' @seealso [round_hms()]
 #' @export
 #' @examples
@@ -111,10 +127,14 @@ secs_or_digits <- function(secs, digits) {
 #' round_hms(as_hms("12:34:56"), digits = -3)
 #' round_hms(as_hms("12:34:56"), secs = digits_to_secs(-3))
 digits_to_secs <- function(digits) {
-  if (!is_integerish(digits)) {
-    abort("`digits` must be a whole number")
+  if (is.object(digits) || !is_integerish(digits, n = 1, finite = TRUE)) {
+    abort_digits()
   }
 
+  digits_to_secs_impl(as.numeric(digits))
+}
+
+digits_to_secs_impl <- function(digits) {
   if (digits >= -1) {
     secs <- 10^-digits
   } else if (digits == -2) {
@@ -126,4 +146,8 @@ digits_to_secs <- function(digits) {
   }
 
   secs
+}
+
+abort_digits <- function() {
+  abort("`digits` must be a single whole number.")
 }

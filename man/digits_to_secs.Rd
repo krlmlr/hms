@@ -7,11 +7,21 @@
 digits_to_secs(digits)
 }
 \arguments{
-\item{digits}{Number of digits, a whole number.
-Negative numbers are supported.}
+\item{digits}{Number of digits, a single whole number.
+Negative numbers are supported.
+Missing and infinite values, vectors of a length other than one
+and classed objects such as factors and dates are an error.}
 }
 \value{
-A positive number of seconds.
+A double vector of length one without attributes,
+the number of seconds that corresponds to \code{digits}.
+The result is \code{10^-digits} for \code{digits} of \code{-1} and above,
+\code{60} for \code{-2}, \code{600} for \code{-3},
+and \code{3600 * 10^(-digits - 4)} for \code{-4} and below.
+It is positive and finite for \code{digits} between \code{-308} and \code{323}.
+Beyond that range it leaves the range of a double:
+the result is \code{0} for \code{digits} of \code{324} and above
+and \code{Inf} for \code{digits} of \code{-309} and below.
 }
 \description{
 Converts a number of digits to the corresponding multiple of seconds,
