@@ -63,11 +63,19 @@ and formatting.  Can be used as a regular column in a data frame.
 The default method forwards to \code{\link[vctrs:vec_cast]{vec_cast()}}.
 }
 \details{
+In a tibble, a column of \code{hms} values is displayed in a compact form that depends on all values in the column.
+If the hour component of all values is zero, the hours are omitted,
+and minutes and seconds are shown as \verb{05'07"}, not as \code{00:05:07}.
+
 For \code{hms()}, all arguments must have the same length or be \code{NULL}.  Odd combinations
 (e.g., passing only \code{seconds} and \code{hours} but not \code{minutes}) are rejected.
 
 For arguments of type \link{POSIXct} and \link{POSIXlt}, \code{as_hms()} does not perform timezone conversion.
 Use \code{\link[lubridate:with_tz]{lubridate::with_tz()}} and \code{\link[lubridate:force_tz]{lubridate::force_tz()}} as necessary.
+
+Character vectors are parsed with \code{\link[=parse_hms]{parse_hms()}},
+and a value that cannot be parsed is an error.
+See there for the accepted format and for input on a 12-hour clock.
 }
 \examples{
 hms(56, 34, 12)

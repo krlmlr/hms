@@ -23,8 +23,26 @@ These functions convert character vectors to objects of the \link{hms} class.
 
 \code{parse_hm()} accepts values of the form \code{"HH:MM"}.
 }
+\details{
+The hour is read on a 24-hour clock.
+Values that do not match the format result in \code{NA}.
+
+Markers of a 12-hour clock such as \code{"AM"} and \code{"PM"} are not interpreted.
+Text that follows the time is ignored,
+so that \code{"01:00:00 PM"} is parsed as \code{01:00:00}, without a warning.
+To convert such input, parse it with \code{\link[=strptime]{strptime()}},
+using the \verb{\%I} and \verb{\%p} conversion specifications,
+and pass the result to \code{\link[=as_hms]{as_hms()}}.
+\verb{\%p} matches the AM/PM markers of the current locale (see \code{\link[=strptime]{strptime()}}),
+so such input may give \code{NA} in a locale with other markers.
+}
 \examples{
 parse_hms("12:34:56")
 parse_hms("12:34:56.789")
+
+# Markers of a 12-hour clock are not interpreted
+parse_hms("01:00:00 PM")
+# Use strptime() for such input
+as_hms(strptime("01:00:00 PM", format = "\%I:\%M:\%S \%p", tz = "UTC"))
 parse_hm("12:34")
 }
