@@ -111,10 +111,59 @@ test_that("digits_to_secs()", {
   expect_equal(digits_to_secs(-4), 3600)
   expect_equal(digits_to_secs(-5), 36000)
   expect_equal(digits_to_secs(-6), 360000)
+})
 
-  expect_error(digits_to_secs(0.5), "whole number")
-  expect_error(digits_to_secs("1"), "whole number")
-  expect_error(digits_to_secs(NULL), "whole number")
+test_that("digits_to_secs() returns a bare double of length one", {
+  expect_identical(digits_to_secs(1L), 0.1)
+  expect_identical(digits_to_secs(-2L), 60)
+  expect_identical(digits_to_secs(-3), 600)
+  expect_identical(digits_to_secs(-5L), 36000)
+  expect_identical(digits_to_secs(c(a = -1)), 10)
+  expect_identical(digits_to_secs(matrix(-4)), 3600)
+
+  expect_identical(digits_to_secs(323), 10^-323)
+  expect_identical(digits_to_secs(324), 0)
+  expect_identical(digits_to_secs(-308), 3600 * 10^304)
+  expect_identical(digits_to_secs(-309), Inf)
+})
+
+test_that("digits_to_secs() rejects anything but a single whole number", {
+  msg <- "`digits` must be a single whole number."
+
+  expect_error(digits_to_secs(0.5), msg, fixed = TRUE)
+  expect_error(digits_to_secs("1"), msg, fixed = TRUE)
+  expect_error(digits_to_secs(TRUE), msg, fixed = TRUE)
+  expect_error(digits_to_secs(NULL), msg, fixed = TRUE)
+  expect_error(digits_to_secs(NA), msg, fixed = TRUE)
+  expect_error(digits_to_secs(NA_integer_), msg, fixed = TRUE)
+  expect_error(digits_to_secs(NA_real_), msg, fixed = TRUE)
+  expect_error(digits_to_secs(NaN), msg, fixed = TRUE)
+  expect_error(digits_to_secs(Inf), msg, fixed = TRUE)
+  expect_error(digits_to_secs(-Inf), msg, fixed = TRUE)
+  expect_error(digits_to_secs(c(1, 2)), msg, fixed = TRUE)
+  expect_error(digits_to_secs(integer()), msg, fixed = TRUE)
+  expect_error(digits_to_secs(factor(1)), msg, fixed = TRUE)
+  expect_error(digits_to_secs(as.Date("2024-01-01")), msg, fixed = TRUE)
+  expect_error(digits_to_secs(hms(1)), msg, fixed = TRUE)
+})
+
+test_that("rounding functions reject missing and non-scalar `digits`", {
+  x <- parse_hms("12:34:56")
+  msg <- "`digits` must be a single whole number."
+
+  expect_error(round_hms(x, digits = 0.5), msg, fixed = TRUE)
+  expect_error(round_hms(x, digits = NA_integer_), msg, fixed = TRUE)
+  expect_error(trunc_hms(x, digits = NA_real_), msg, fixed = TRUE)
+  expect_error(ceiling_hms(x, digits = NaN), msg, fixed = TRUE)
+  expect_error(floor_hms(x, digits = c(1, 2)), msg, fixed = TRUE)
+  expect_error(round_hms(x, digits = integer()), msg, fixed = TRUE)
+})
+
+test_that("rounding functions keep accepting infinite `digits`", {
+  x <- parse_hms("12:34:56")
+
+  expect_identical(round_hms(x, digits = Inf), hms(NaN))
+  expect_identical(floor_hms(x, digits = -Inf), hms(NaN))
 })
 
 test_that("rounding functions require exactly one of `secs` or `digits`", {

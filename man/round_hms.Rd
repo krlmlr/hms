@@ -21,7 +21,7 @@ floor_hms(x, secs = NULL, digits = NULL)
 \item{secs}{Multiple of seconds, a positive numeric.
 Values less than one are supported}
 
-\item{digits}{Number of digits, a whole number.
+\item{digits}{Number of digits, a single whole number.
 Negative numbers are supported,
 see \code{\link[=digits_to_secs]{digits_to_secs()}} for how digits map to seconds.}
 }
