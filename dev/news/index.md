@@ -1,5 +1,19 @@
 # Changelog
 
+## hms 1.1.4.9029
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#244](https://github.com/tidyverse/hms/issues/244)).
+
+## hms 1.1.4.9028
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#241](https://github.com/tidyverse/hms/issues/241)).
+
 ## hms 1.1.4.9027
 
 ### Chore
