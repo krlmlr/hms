@@ -33,6 +33,8 @@ so that \code{"01:00:00 PM"} is parsed as \code{01:00:00}, without a warning.
 To convert such input, parse it with \code{\link[=strptime]{strptime()}},
 using the \verb{\%I} and \verb{\%p} conversion specifications,
 and pass the result to \code{\link[=as_hms]{as_hms()}}.
+\verb{\%p} matches the AM/PM markers of the current locale (see \code{\link[=strptime]{strptime()}}),
+so such input may give \code{NA} in a locale with other markers.
 }
 \examples{
 parse_hms("12:34:56")
