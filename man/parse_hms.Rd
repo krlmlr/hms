@@ -28,12 +28,11 @@ The hours are a count that is not limited to a day and may have more than two di
 so that \code{"25:00:00"} is parsed as 25 hours.
 A leading minus sign gives a negative value, as in \code{"-01:00:00"},
 and may be separated from the hours by whitespace.
-Therefore, the output of \code{\link[=format]{format()}} for an hms value is parsed back to that value,
+Hours with more than nine digits result in \code{NA}.
+Within this range, the output of \code{\link[=format]{format()}} for an hms value is parsed back to that value,
 up to the fractional seconds that \code{\link[=format]{format()}} rounds.
-Minutes of 60 or more result in \code{NA}.
-Seconds of 60 or more are not supported:
-they result in \code{NA}, except for a few values of up to 24 hours that \code{\link[=strptime]{strptime()}} reads.
-Other values that do not match the format also result in \code{NA}.
+Minutes and seconds of 60 or more are not supported.
+Input that cannot be read as a time results in \code{NA}.
 
 Markers of a 12-hour clock such as \code{"AM"} and \code{"PM"} are not interpreted.
 Text that follows the time is ignored,
