@@ -100,3 +100,52 @@ test_that("floor_hms()", {
     as_hms(c(hms(55, 34, 12), hms(NA)))
   )
 })
+
+test_that("digits_to_secs()", {
+  expect_equal(digits_to_secs(2), 0.01)
+  expect_equal(digits_to_secs(1), 0.1)
+  expect_equal(digits_to_secs(0), 1)
+  expect_equal(digits_to_secs(-1), 10)
+  expect_equal(digits_to_secs(-2), 60)
+  expect_equal(digits_to_secs(-3), 600)
+  expect_equal(digits_to_secs(-4), 3600)
+  expect_equal(digits_to_secs(-5), 36000)
+  expect_equal(digits_to_secs(-6), 360000)
+
+  expect_error(digits_to_secs(0.5), "whole number")
+  expect_error(digits_to_secs("1"), "whole number")
+  expect_error(digits_to_secs(NULL), "whole number")
+})
+
+test_that("rounding functions require exactly one of `secs` or `digits`", {
+  x <- parse_hms("12:34:56")
+
+  expect_error(round_hms(x), "Exactly one")
+  expect_error(round_hms(x, secs = 60, digits = -2), "Exactly one")
+})
+
+test_that("rounding functions accept hms and difftime in `secs`", {
+  x <- hms(100 * 1:5)
+
+  expect_identical(round_hms(x, hms(minutes = 1)), round_hms(x, 60))
+  expect_identical(trunc_hms(x, hms(minutes = 1)), trunc_hms(x, 60))
+  expect_identical(ceiling_hms(x, hms(minutes = 1)), ceiling_hms(x, 60))
+  expect_identical(floor_hms(x, hms(minutes = 1)), floor_hms(x, 60))
+
+  expect_equal(round_hms(x, hms(minutes = 1)), hms(minutes = c(2, 3, 5, 7, 8)))
+  expect_equal(trunc_hms(x, hms(minutes = 1)), hms(minutes = c(1, 3, 5, 6, 8)))
+  expect_s3_class(round_hms(x, hms(minutes = 1)), "hms")
+
+  expect_equal(
+    round_hms(x, as.difftime(1, units = "mins")),
+    hms(minutes = c(2, 3, 5, 7, 8))
+  )
+  expect_equal(
+    trunc_hms(parse_hms("12:34:56"), as.difftime(1, units = "hours")),
+    hms(hours = 12)
+  )
+  expect_equal(
+    round_hms(parse_hms("12:34:56"), as.difftime(5, units = "secs")),
+    hms(55, 34, 12)
+  )
+})
