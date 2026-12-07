@@ -76,6 +76,19 @@ vec_cast.integer.hms <- function(x, to, ...) as.integer(vec_data(x))
 #' @export
 vec_cast.hms.character <- function(x, to, ...) {
   ret <- parse_hms(x)
+
+  # Strings without seconds are accepted only if `parse_hms()` rejects them,
+  # so that every string that parsed before keeps its value.
+  # The pattern is strict because `strptime()` ignores trailing characters.
+  failed <- which(is.na(ret) & !is.na(x))
+  if (length(failed) > 0) {
+    no_seconds <- failed[grepl(
+      "^[[:space:]]*-?[[:space:]]*[0-9]+:[0-9]{1,2}[[:space:]]*$",
+      x[failed]
+    )]
+    ret[no_seconds] <- parse_hm(x[no_seconds])
+  }
+
   lossy <- is.na(ret) & !is.na(x)
   abort_lossy_cast(x, to, ..., lossy = lossy)
   ret

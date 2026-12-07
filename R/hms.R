@@ -7,6 +7,10 @@ setOldClass(c("hms", "difftime"))
 #' Supports construction from time values, coercion to and from various data types,
 #' and formatting.  Can be used as a regular column in a data frame.
 #'
+#' In a tibble, a column of `hms` values is displayed in a compact form that depends on all values in the column.
+#' If the hour component of all values is zero, the hours are omitted,
+#' and minutes and seconds are shown as `05'07"`, not as `00:05:07`.
+#'
 #' @name hms
 #' @examples
 #' hms(56, 34, 12)
@@ -18,6 +22,7 @@ setOldClass(c("hms", "difftime"))
 #'
 #' as_hms(1)
 #' as_hms("12:34:56")
+#' as_hms("12:34")
 #' as_hms(Sys.time())
 #' as.POSIXct(hms(1))
 #' data.frame(a = hms(1))
@@ -120,8 +125,19 @@ vec_ptype_full.hms <- function(x, ...) {
 #' `as_hms()` is a generic that supports conversions beyond casting.
 #' The default method forwards to [vec_cast()].
 #'
+#' Character vectors of the form `"HH:MM:SS"`, with optional fractional seconds,
+#' or `"HH:MM"` are accepted.
+#' The hours may exceed 24 and may follow a minus sign.
+#' Text that follows a complete time of the form `"HH:MM:SS"` is ignored.
+#' A string that cannot be read as a time raises an error.
+#' Use [parse_hms()] or [parse_hm()] to obtain `NA` instead.
+#'
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
+#'
+#' Character vectors are parsed with [parse_hms()],
+#' and a value that cannot be parsed is an error.
+#' See there for the accepted format and for input on a 12-hour clock.
 #'
 #' @rdname hms
 #' @param x An object.
@@ -322,16 +338,29 @@ seq.hms <- function(
       ))
     }
     by <- vec_cast(as_hms(by), numeric())
-    if (missing(to)) {
+    # The default `to` conflicts with `by` and a length, an error in the past.
+    # Every other call keeps the default `to`, and with it its result.
+    if (missing(to) && has_seq_length(...)) {
       return(hms(seq(from, by = by, ...)))
     }
     to <- vec_cast(as_hms(to), numeric())
     return(hms(seq(from, to, by, ...)))
   }
 
-  if (missing(to)) {
-    return(hms(seq(from, ...)))
-  }
   to <- vec_cast(as_hms(to), numeric())
   hms(seq(from, to, ...))
+}
+
+# Detects a `length.out` or `along.with` that is supplied, also partially matched.
+# An empty argument, as in `length.out = `, is missing and is never forced here.
+has_seq_length <- function(...) {
+  nms <- names2(substitute(list(...)))[-1]
+  is_length <- nms != "" &
+    (startsWith("length.out", nms) | startsWith("along.with", nms))
+  for (i in which(is_length)) {
+    if (!eval(call("missing", as.symbol(paste0("..", i))))) {
+      return(TRUE)
+    }
+  }
+  FALSE
 }

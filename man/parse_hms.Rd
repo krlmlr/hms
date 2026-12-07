@@ -23,8 +23,37 @@ These functions convert character vectors to objects of the \link{hms} class.
 
 \code{parse_hm()} accepts values of the form \code{"HH:MM"}.
 }
+\details{
+The hours are a count that is not limited to a day and may have more than two digits,
+so that \code{"25:00:00"} is parsed as 25 hours.
+A leading minus sign gives a negative value, as in \code{"-01:00:00"},
+and may be separated from the hours by whitespace.
+Hours with more than nine digits result in \code{NA}.
+Within this range, the output of \code{\link[=format]{format()}} for an hms value is parsed back to that value,
+up to the fractional seconds that \code{\link[=format]{format()}} rounds.
+Minutes and seconds of 60 or more are not supported.
+Input that cannot be read as a time results in \code{NA}.
+
+Markers of a 12-hour clock such as \code{"AM"} and \code{"PM"} are not interpreted.
+Text that follows the time is ignored,
+so that \code{"01:00:00 PM"} is parsed as \code{01:00:00}, without a warning.
+To convert such input, parse it with \code{\link[=strptime]{strptime()}},
+using the \verb{\%I} and \verb{\%p} conversion specifications,
+and pass the result to \code{\link[=as_hms]{as_hms()}}.
+\verb{\%p} matches the AM/PM markers of the current locale (see \code{\link[=strptime]{strptime()}}),
+so such input may give \code{NA} in a locale with other markers.
+}
 \examples{
 parse_hms("12:34:56")
 parse_hms("12:34:56.789")
+
+# More than 24 hours and negative values
+parse_hms(c("25:00:00", "-01:00:00"))
+
+# Markers of a 12-hour clock are not interpreted
+parse_hms("01:00:00 PM")
+# Use strptime() for such input
+as_hms(strptime("01:00:00 PM", format = "\%I:\%M:\%S \%p", tz = "UTC"))
 parse_hm("12:34")
+parse_hm("25:00")
 }
