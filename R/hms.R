@@ -217,6 +217,10 @@ as.character.hms <- function(x, ...) {
 }
 
 format_hms <- function(x) {
+  if (length(x) == 0L) {
+    return(character())
+  }
+
   xx <- decompose(x)
 
   ifelse(
@@ -316,7 +320,6 @@ seq.hms <- function(
   }
 
   from <- vec_cast(as_hms(from), numeric())
-  to <- vec_cast(as_hms(to), numeric())
 
   if (!is.null(by)) {
     if (!(is_hms(by) || inherits(by, "difftime"))) {
@@ -326,8 +329,29 @@ seq.hms <- function(
       ))
     }
     by <- vec_cast(as_hms(by), numeric())
+    # The default `to` conflicts with `by` and a length, an error in the past.
+    # Every other call keeps the default `to`, and with it its result.
+    if (missing(to) && has_seq_length(...)) {
+      return(hms(seq(from, by = by, ...)))
+    }
+    to <- vec_cast(as_hms(to), numeric())
     return(hms(seq(from, to, by, ...)))
   }
 
+  to <- vec_cast(as_hms(to), numeric())
   hms(seq(from, to, ...))
+}
+
+# Detects a `length.out` or `along.with` that is supplied, also partially matched.
+# An empty argument, as in `length.out = `, is missing and is never forced here.
+has_seq_length <- function(...) {
+  nms <- names2(substitute(list(...)))[-1]
+  is_length <- nms != "" &
+    (startsWith("length.out", nms) | startsWith("along.with", nms))
+  for (i in which(is_length)) {
+    if (!eval(call("missing", as.symbol(paste0("..", i))))) {
+      return(TRUE)
+    }
+  }
+  FALSE
 }
