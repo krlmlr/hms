@@ -321,16 +321,24 @@ seq.hms <- function(
       ))
     }
     by <- vec_cast(as_hms(by), numeric())
-    if (missing(to)) {
+    # The default `to` conflicts with `by` and a length, an error in the past.
+    # Every other call keeps the default `to`, and with it its result.
+    if (missing(to) && has_seq_length(...)) {
       return(hms(seq(from, by = by, ...)))
     }
     to <- vec_cast(as_hms(to), numeric())
     return(hms(seq(from, to, by, ...)))
   }
 
-  if (missing(to)) {
-    return(hms(seq(from, ...)))
-  }
   to <- vec_cast(as_hms(to), numeric())
   hms(seq(from, to, ...))
+}
+
+# Detects a non-`NULL` `length.out` or `along.with`, also partially matched.
+has_seq_length <- function(...) {
+  args <- list(...)
+  nms <- names2(args)
+  is_length <- nms != "" &
+    (startsWith("length.out", nms) | startsWith("along.with", nms))
+  any(!map_lgl(args[is_length], is.null))
 }

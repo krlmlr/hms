@@ -47,9 +47,24 @@ test_that("bad input", {
     hms(seconds = 1:5, minutes = 6:10, hours = 11:17),
     "recycle"
   )
-  expect_error(hms("05:00"), cli_text("must be {.cls numeric}"))
-  expect_error(hms(seconds = character()), cli_text("must be {.cls numeric}"))
-  expect_error(hms(days = raw(0)), cli_text("must be {.cls numeric}"))
+  expect_error(hms("05:00"), "must be <numeric> or NA")
+})
+
+test_that("zero-length input", {
+  # A zero-length logical is the empty counterpart of `NA`.
+  expect_identical(hms(logical()), hms())
+  expect_identical(hms(days = logical()), hms())
+  expect_identical(hms(numeric(), logical()), hms())
+  expect_identical(hms(logical(), logical(), logical(), logical()), hms())
+
+  # Empty durations and complex numbers worked before, too.
+  expect_identical(hms(hms()), hms())
+  expect_identical(hms(as.difftime(numeric(), units = "secs")), hms())
+  expect_identical(hms(complex()), hms())
+
+  expect_error(hms(seconds = character()), "must be <numeric> or NA")
+  expect_error(hms(days = raw(0)), "must be <numeric> or NA")
+  expect_error(hms(list()), "must be <numeric> or NA")
 })
 
 test_that("is.hms()", {

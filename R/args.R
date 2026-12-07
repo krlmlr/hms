@@ -23,5 +23,10 @@ check_args <- function(args, call = caller_env()) {
 }
 
 is_numeric_or_na <- function(x) {
-  is.numeric(x) || (length(x) > 0L && all(is.na(x)))
+  # Zero-length input is valid unless its type gives an unclear error later.
+  # This keeps `logical()`, the empty counterpart of `NA`, and empty durations.
+  if (length(x) == 0L) {
+    return(!(is.character(x) || is.raw(x) || is.list(x)))
+  }
+  is.numeric(x) || all(is.na(x))
 }
