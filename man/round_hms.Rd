@@ -23,7 +23,7 @@ Values less than one are supported.
 An \link{hms} or \link{difftime} object is also accepted
 and converted to seconds according to its units.}
 
-\item{digits}{Number of digits, a whole number.
+\item{digits}{Number of digits, a single whole number.
 Negative numbers are supported,
 see \code{\link[=digits_to_secs]{digits_to_secs()}} for how digits map to seconds.}
 }
