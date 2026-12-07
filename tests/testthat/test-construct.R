@@ -67,6 +67,23 @@ test_that("zero-length input", {
   expect_error(hms(list()), "must be <numeric> or NA")
 })
 
+test_that("data frames without columns", {
+  # A zero-length data frame is a list, and it gave an empty result before.
+  expect_identical(hms(data.frame()), hms())
+  expect_identical(hms(1, data.frame()), hms())
+  expect_identical(hms(data.frame(), 1), hms())
+  expect_identical(hms(days = data.frame()), hms())
+  expect_identical(hms(data.frame()[1:3, ]), hms())
+  expect_identical(hms(tibble::tibble()), hms())
+
+  # A zero-length list that isn't a data frame never worked.
+  expect_error(hms(1, list()), "must be <numeric> or NA")
+  expect_error(
+    hms(structure(list(), class = c("foo", "list"))),
+    "must be <numeric> or NA"
+  )
+})
+
 test_that("is.hms()", {
   expect_deprecated(expect_identical(is.hms(hms), is_hms(hms)))
   expect_deprecated(expect_identical(is.hms(3), is_hms(3)))

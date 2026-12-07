@@ -79,3 +79,36 @@ test_that("seq.hms works with `by` and a length when `to` is missing", {
   # Partially matched argument names reach `seq.default()` in the same way.
   expect_identical(seq(hms(1), by = hms(2), length = 2), hms(c(1, 3)))
 })
+
+test_that("seq.hms keeps empty arguments missing", {
+  # An empty argument is missing in `seq.default()`, so the default `to` applies.
+  expected <- hms(c(5, 4, 3, 2, 1))
+  expect_identical(seq(hms(5), by = hms(-1), length.out = ), expected)
+  expect_identical(seq(hms(5), by = hms(-1), along.with = ), expected)
+  expect_identical(seq(hms(5), by = hms(-1), length = ), expected)
+  expect_identical(seq(hms(5), , hms(-1), ), expected)
+  expect_identical(seq(hms(5), length.out = ), expected)
+
+  # The same holds for a call that is constructed.
+  expect_identical(
+    do.call(seq, alist(hms(5), by = hms(-1), length.out = )),
+    expected
+  )
+  expect_identical(do.call(seq, alist(hms(5), , hms(-1), )), expected)
+
+  # It also holds for arguments that pass through a wrapper.
+  forward <- function(...) seq(hms(5), ...)
+  expect_identical(forward(by = hms(-1), length.out = ), expected)
+  expect_identical(forward(, hms(-1), ), expected)
+  expect_identical(forward(by = hms(-1), length.out = 3), hms(c(5, 4, 3)))
+})
+
+test_that("seq.hms treats `NULL` as a supplied length", {
+  # `along.with = NULL` has length zero, with and without the default `to`.
+  expect_identical(seq(hms(5), by = hms(-1), along.with = NULL), hms())
+  expect_identical(seq(hms(5), hms(1), by = hms(-1), along.with = NULL), hms())
+  expect_error(
+    seq(hms(5), by = hms(-1), length.out = NULL),
+    "'length.out' must be of length 1"
+  )
+})
