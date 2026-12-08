@@ -9,6 +9,7 @@ test_that("pillar", {
 })
 
 test_that("pillar_shaft handles empty hms()", {
+  skip_if_not_installed("pillar")
   shaft <- pillar::pillar_shaft(hms())
   expect_identical(shaft[[1]], character())
   expect_identical(attr(shaft, "na_indent"), 0L)
