@@ -29,8 +29,7 @@ so that \code{"25:00:00"} is parsed as 25 hours.
 A leading minus sign gives a negative value, as in \code{"-01:00:00"},
 and may be separated from the hours by whitespace.
 Hours with more than nine digits result in \code{NA}.
-Within this range, the output of \code{\link[=format]{format()}} for an hms value is parsed back to that value
-if \code{\link[=format]{format()}} prints the value exactly.
+Within this range, the output of \code{\link[=format]{format()}} for a finite hms value can be parsed again.
 Minutes and seconds of 60 or more are not reliably supported.
 Input that cannot be read as a time results in \code{NA}.
 

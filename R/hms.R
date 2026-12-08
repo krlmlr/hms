@@ -130,7 +130,6 @@ vec_ptype_full.hms <- function(x, ...) {
 #' The hours may exceed 24 and may follow a minus sign.
 #' Text that follows a complete time of the form `"HH:MM:SS"` is ignored.
 #' A string that cannot be read as a time raises an error.
-#' Use [parse_hms()] or [parse_hm()] to obtain `NA` instead.
 #' See [parse_hms()] for input on a 12-hour clock.
 #'
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.

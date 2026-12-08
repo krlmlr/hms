@@ -75,7 +75,6 @@ or \code{"HH:MM"} are accepted.
 The hours may exceed 24 and may follow a minus sign.
 Text that follows a complete time of the form \code{"HH:MM:SS"} is ignored.
 A string that cannot be read as a time raises an error.
-Use \code{\link[=parse_hms]{parse_hms()}} or \code{\link[=parse_hm]{parse_hm()}} to obtain \code{NA} instead.
 See \code{\link[=parse_hms]{parse_hms()}} for input on a 12-hour clock.
 
 For arguments of type \link{POSIXct} and \link{POSIXlt}, \code{as_hms()} does not perform timezone conversion.
