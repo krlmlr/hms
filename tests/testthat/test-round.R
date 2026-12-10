@@ -172,3 +172,29 @@ test_that("rounding functions require exactly one of `secs` or `digits`", {
   expect_error(round_hms(x), "Exactly one")
   expect_error(round_hms(x, secs = 60, digits = -2), "Exactly one")
 })
+
+test_that("rounding functions accept hms and difftime in `secs`", {
+  x <- hms(100 * 1:5)
+
+  expect_identical(round_hms(x, hms(minutes = 1)), round_hms(x, 60))
+  expect_identical(trunc_hms(x, hms(minutes = 1)), trunc_hms(x, 60))
+  expect_identical(ceiling_hms(x, hms(minutes = 1)), ceiling_hms(x, 60))
+  expect_identical(floor_hms(x, hms(minutes = 1)), floor_hms(x, 60))
+
+  expect_equal(round_hms(x, hms(minutes = 1)), hms(minutes = c(2, 3, 5, 7, 8)))
+  expect_equal(trunc_hms(x, hms(minutes = 1)), hms(minutes = c(1, 3, 5, 6, 8)))
+  expect_s3_class(round_hms(x, hms(minutes = 1)), "hms")
+
+  expect_equal(
+    round_hms(x, as.difftime(1, units = "mins")),
+    hms(minutes = c(2, 3, 5, 7, 8))
+  )
+  expect_equal(
+    trunc_hms(parse_hms("12:34:56"), as.difftime(1, units = "hours")),
+    hms(hours = 12)
+  )
+  expect_equal(
+    round_hms(parse_hms("12:34:56"), as.difftime(5, units = "secs")),
+    hms(55, 34, 12)
+  )
+})
