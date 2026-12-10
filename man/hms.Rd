@@ -70,17 +70,15 @@ and minutes and seconds are shown as \verb{05'07"}, not as \code{00:05:07}.
 For \code{hms()}, all arguments must have the same length or be \code{NULL}.  Odd combinations
 (e.g., passing only \code{seconds} and \code{hours} but not \code{minutes}) are rejected.
 
-Character vectors must be of the form \code{"HH:MM:SS"}, with optional fractional seconds,
-or \code{"HH:MM"}.
-Other strings raise an error.
-Use \code{\link[=parse_hms]{parse_hms()}} or \code{\link[=parse_hm]{parse_hm()}} to obtain \code{NA} instead.
+Character vectors of the form \code{"HH:MM:SS"}, with optional fractional seconds,
+or \code{"HH:MM"} are accepted.
+The hours may exceed 24 and may follow a minus sign.
+Text that follows a complete time of the form \code{"HH:MM:SS"} is ignored.
+A string that cannot be read as a time raises an error.
+See \code{\link[=parse_hms]{parse_hms()}} for input on a 12-hour clock.
 
 For arguments of type \link{POSIXct} and \link{POSIXlt}, \code{as_hms()} does not perform timezone conversion.
 Use \code{\link[lubridate:with_tz]{lubridate::with_tz()}} and \code{\link[lubridate:force_tz]{lubridate::force_tz()}} as necessary.
-
-Character vectors are parsed with \code{\link[=parse_hms]{parse_hms()}},
-and a value that cannot be parsed is an error.
-See there for the accepted format and for input on a 12-hour clock.
 }
 \examples{
 hms(56, 34, 12)
