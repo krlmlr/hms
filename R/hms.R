@@ -291,17 +291,18 @@ c.hms <- function(x, ...) {
 #' @rdname hms
 #' @export
 format.hms <- function(x, ...) {
-  if (length(x) == 0L) {
-    "hms()"
-  } else {
-    format(as.character(x), justify = "right")
-  }
+  format(as.character(x), justify = "right")
 }
 
 #' @rdname hms
 #' @export
 print.hms <- function(x, ...) {
-  cat(format(x), sep = "\n")
+  if (length(x) == 0L) {
+    # format() returns one string per element, nothing to show here.
+    cat("hms()\n")
+  } else {
+    cat(format(x), sep = "\n")
+  }
   invisible(x)
 }
 

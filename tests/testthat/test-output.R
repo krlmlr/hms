@@ -1,5 +1,32 @@
+test_that("format() of empty input is empty", {
+  expect_identical(format(hms()), character())
+  expect_identical(format(hms(numeric())), character())
+  expect_identical(format(as_hms(character())), character())
+  expect_length(format(hms(1:3)[0]), 0L)
+})
+
+test_that("print() of empty input shows a placeholder", {
+  expect_output(
+    expect_identical(print(hms()), hms()),
+    "^hms\\(\\)$"
+  )
+  expect_identical(capture.output(print(hms())), "hms()")
+  expect_identical(capture.output(hms(1:3)[0]), "hms()")
+})
+
+test_that("empty input in a data frame and a tibble", {
+  df <- data.frame(a = hms())
+  # A placeholder string makes format.data.frame() warn here.
+  expect_no_warning(out <- format(df))
+  expect_identical(as.character(out$a), character())
+  expect_output(print(df), "0 rows")
+
+  skip_if_not_installed("tibble")
+  tbl <- tibble::tibble(a = hms())
+  expect_output(print(tbl), "<time>", fixed = TRUE)
+})
+
 test_that("output", {
-  expect_identical(format(hms()), "hms()")
   expect_identical(
     format(hms(1:2, minutes = c(0, 0), hours = 3:4)),
     c("03:00:01", "04:00:02")
