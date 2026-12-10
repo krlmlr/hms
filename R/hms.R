@@ -22,6 +22,7 @@ setOldClass(c("hms", "difftime"))
 #'
 #' as_hms(1)
 #' as_hms("12:34:56")
+#' as_hms("12:34")
 #' as_hms(Sys.time())
 #' as.POSIXct(hms(1))
 #' data.frame(a = hms(1))
@@ -123,6 +124,11 @@ vec_ptype_full.hms <- function(x, ...) {
 #'
 #' `as_hms()` is a generic that supports conversions beyond casting.
 #' The default method forwards to [vec_cast()].
+#'
+#' Character vectors must be of the form `"HH:MM:SS"`, with optional fractional seconds,
+#' or `"HH:MM"`.
+#' Other strings raise an error.
+#' Use [parse_hms()] or [parse_hm()] to obtain `NA` instead.
 #'
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
