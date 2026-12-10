@@ -1,7 +1,7 @@
 # Finishes a release once CRAN has accepted it, with the reusable workflow of krlmlr/r-release-actions,
 # whose README describes each step:
-# once Posit's package manager serves the version, it tags `vX.Y.Z` and publishes the draft release
-# that the submission wrote.
+# once Posit's package manager serves the version, it tags `vX.Y.Z`, publishes the draft release
+# that the submission wrote, commits the development bump, and merges and closes the release pull request.
 # A run without a draft release does nothing.
 # Nightly, and by hand with `gh workflow run release-status.yaml --repo tidyverse/hms [-f dry-run=true]`.
 # Only on tidyverse/hms: in a fork, the job is skipped.
