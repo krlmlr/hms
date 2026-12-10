@@ -403,7 +403,7 @@
 - CRAN release v1.1.4 (#185).
 
 
-# hms 1.1.4
+# hms 1.1.4 (2025-10-17)
 
 ## Features
 
@@ -424,7 +424,7 @@
 - Use rlang instead of ellipsis (#106).
 
 
-# hms 1.1.3
+# hms 1.1.3 (2023-03-21)
 
 ## Bug fixes
 
@@ -435,18 +435,18 @@
 - Use rlang instead of ellipsis (#106).
 
 
-# hms 1.1.2
+# hms 1.1.2 (2022-08-19)
 
 - Re-rendered documentation for compatibility with R-devel.
 
 
-# hms 1.1.1
+# hms 1.1.1 (2021-09-26)
 
 - Avoid blanket import for lifecycle package for compatibility with upcoming rlang.
 - Establish compatibility with development version of testthat (#101, @lionel-).
 
 
-# hms 1.1.0
+# hms 1.1.0 (2021-05-17)
 
 ## Breaking changes
 
@@ -465,7 +465,7 @@
 - Using lifecycle package (#94).
 
 
-# hms 1.0.0
+# hms 1.0.0 (2021-01-13)
 
 ## Life cycle
 
@@ -491,7 +491,7 @@
 - hms has been re-licensed as MIT (#86).
 
 
-# hms 0.5.3
+# hms 0.5.3 (2020-01-08)
 
 - Use `vec_default_ptype2()`, remove `vec_ptype2.hms.unspecified()` (#80, @romainfrancois).
 - `vec_ptype2.hms.default()` forwards to `vec_default_ptype2()` for compatibility with vctrs 0.2.1.
@@ -503,17 +503,17 @@
 - Internal changes only.
 
 
-# hms 0.5.2
+# hms 0.5.2 (2019-10-30)
 
 - Work around parsing error that occurs on DST changeover dates (https://bugs.r-project.org/bugzilla/show_bug.cgi?id=16764).
 
 
-# hms 0.5.1
+# hms 0.5.1 (2019-08-23)
 
 - Lossy casts from `character` vectors to `hms` now also trigger a warning if the cast succeeds in the first element of the vector but fails for other elements.
 
 
-# hms 0.5.0
+# hms 0.5.0 (2019-07-09)
 
 ## Breaking changes
 
@@ -533,18 +533,18 @@
 - Correct reference link on r4ds (#58, @evanhaldane).
 
 
-# hms 0.4.2
+# hms 0.4.2 (2018-03-10)
 
 - Adapted tests to pillar 1.2.1.
 
 
-# hms 0.4.1
+# hms 0.4.1 (2018-01-24)
 
 - Preserve `NA` when converting to `character` (#51, @jeroen).
 - Adapted tests to pillar 1.1.0.
 
 
-# hms 0.4.0
+# hms 0.4.0 (2017-11-23)
 
 ## Breaking changes
 
@@ -574,13 +574,13 @@
 - Improved error message if calling `hms()` with a character argument (#29).
 
 
-# hms 0.3
+# hms 0.3 (2016-11-22)
 
 - Fix `lubridate` test for compatibility with 1.6.0 (#23, @vspinu).
 - NA values are formatted as `NA` (#22).
 
 
-# hms 0.2
+# hms 0.2 (2016-06-17)
 
 Minor fixes and improvements.
 
@@ -590,7 +590,7 @@ Minor fixes and improvements.
 - Sub-second part is printed with up to six digits, for even smaller values trailing zeros are shown (#17).
 
 
-# hms 0.1
+# hms 0.1 (2016-05-02)
 
 First CRAN release.
 
