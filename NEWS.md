@@ -1,5 +1,98 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# hms 1.1.4.9030
+
+## Features
+
+### ci
+
+- Delete a PR's head branch once the PR is closed (https://github.com/cynkra/cynkratemplate/issues/169).
+
+  From https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/a0ee2279017010353792500ddf081c56027b0546
+
+### ci
+
+- Build the source tarball once per check run, check that file, and upload it (https://github.com/cynkra/cynkratemplate/issues/162).
+
+  From https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/247df549457009da1a6e8be1423701f99de49b0d
+
+### ci
+
+- Render the README by default, with `false` to opt out (https://github.com/cynkra/cynkratemplate/issues/153).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/46fd250cb717940f81466cc07fe277c1fccfb2c0
+
+## Chore
+
+- Tidy DESCRIPTION with usethis::use_tidy_description().
+
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  Staged-in: https://github.com/krlmlr/hms/pull/18
+
+## Continuous integration
+
+- Accept snapshots even when the package masks base functions (https://github.com/cynkra/cynkratemplate/issues/174).
+
+  From https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/dca3d8b1696ae98c1910e96cce335a1fe0a4fed9
+
+- Remove reverse dependencies recursively before checking (https://github.com/cynkra/cynkratemplate/issues/173).
+
+  From https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/16697ae0c5411fd2d30744334b1f3f92511d6876
+
+- Move the common actions to their latest major versions (https://github.com/cynkra/cynkratemplate/issues/171).
+
+  From https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/a6005890c8670c1cf2567cea6a1355523e914ad2
+
+- Call the shared tarball actions at `@main` (https://github.com/cynkra/cynkratemplate/issues/167).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/5397ea5b8b61772f763af5e5ee9d53e76efc519e
+
+- Skip checks for documentation-only pull requests (https://github.com/cynkra/cynkratemplate/issues/101).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/9619022e1216252c5e38b9cc7f41a645729e2b35
+
+- Check pull requests against release branches (https://github.com/cynkra/cynkratemplate/issues/163).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/4ff11a53980eb5609bcec19d34720a55826e0558
+
+
 # hms 1.1.4.9029
 
 ## Chore
@@ -310,7 +403,7 @@
 - CRAN release v1.1.4 (#185).
 
 
-# hms 1.1.4
+# hms 1.1.4 (2025-10-17)
 
 ## Features
 
@@ -331,7 +424,7 @@
 - Use rlang instead of ellipsis (#106).
 
 
-# hms 1.1.3
+# hms 1.1.3 (2023-03-21)
 
 ## Bug fixes
 
@@ -342,18 +435,18 @@
 - Use rlang instead of ellipsis (#106).
 
 
-# hms 1.1.2
+# hms 1.1.2 (2022-08-19)
 
 - Re-rendered documentation for compatibility with R-devel.
 
 
-# hms 1.1.1
+# hms 1.1.1 (2021-09-26)
 
 - Avoid blanket import for lifecycle package for compatibility with upcoming rlang.
 - Establish compatibility with development version of testthat (#101, @lionel-).
 
 
-# hms 1.1.0
+# hms 1.1.0 (2021-05-17)
 
 ## Breaking changes
 
@@ -372,7 +465,7 @@
 - Using lifecycle package (#94).
 
 
-# hms 1.0.0
+# hms 1.0.0 (2021-01-13)
 
 ## Life cycle
 
@@ -398,7 +491,7 @@
 - hms has been re-licensed as MIT (#86).
 
 
-# hms 0.5.3
+# hms 0.5.3 (2020-01-08)
 
 - Use `vec_default_ptype2()`, remove `vec_ptype2.hms.unspecified()` (#80, @romainfrancois).
 - `vec_ptype2.hms.default()` forwards to `vec_default_ptype2()` for compatibility with vctrs 0.2.1.
@@ -410,17 +503,17 @@
 - Internal changes only.
 
 
-# hms 0.5.2
+# hms 0.5.2 (2019-10-30)
 
 - Work around parsing error that occurs on DST changeover dates (https://bugs.r-project.org/bugzilla/show_bug.cgi?id=16764).
 
 
-# hms 0.5.1
+# hms 0.5.1 (2019-08-23)
 
 - Lossy casts from `character` vectors to `hms` now also trigger a warning if the cast succeeds in the first element of the vector but fails for other elements.
 
 
-# hms 0.5.0
+# hms 0.5.0 (2019-07-09)
 
 ## Breaking changes
 
@@ -440,18 +533,18 @@
 - Correct reference link on r4ds (#58, @evanhaldane).
 
 
-# hms 0.4.2
+# hms 0.4.2 (2018-03-10)
 
 - Adapted tests to pillar 1.2.1.
 
 
-# hms 0.4.1
+# hms 0.4.1 (2018-01-24)
 
 - Preserve `NA` when converting to `character` (#51, @jeroen).
 - Adapted tests to pillar 1.1.0.
 
 
-# hms 0.4.0
+# hms 0.4.0 (2017-11-23)
 
 ## Breaking changes
 
@@ -481,13 +574,13 @@
 - Improved error message if calling `hms()` with a character argument (#29).
 
 
-# hms 0.3
+# hms 0.3 (2016-11-22)
 
 - Fix `lubridate` test for compatibility with 1.6.0 (#23, @vspinu).
 - NA values are formatted as `NA` (#22).
 
 
-# hms 0.2
+# hms 0.2 (2016-06-17)
 
 Minor fixes and improvements.
 
@@ -497,7 +590,7 @@ Minor fixes and improvements.
 - Sub-second part is printed with up to six digits, for even smaller values trailing zeros are shown (#17).
 
 
-# hms 0.1
+# hms 0.1 (2016-05-02)
 
 First CRAN release.
 
