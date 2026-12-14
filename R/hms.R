@@ -125,17 +125,15 @@ vec_ptype_full.hms <- function(x, ...) {
 #' `as_hms()` is a generic that supports conversions beyond casting.
 #' The default method forwards to [vec_cast()].
 #'
-#' Character vectors must be of the form `"HH:MM:SS"`, with optional fractional seconds,
-#' or `"HH:MM"`.
-#' Other strings raise an error.
-#' Use [parse_hms()] or [parse_hm()] to obtain `NA` instead.
+#' Character vectors of the form `"HH:MM:SS"`, with optional fractional seconds,
+#' or `"HH:MM"` are accepted.
+#' The hours may exceed 24 and may follow a minus sign.
+#' Text that follows a complete time of the form `"HH:MM:SS"` is ignored.
+#' A string that cannot be read as a time raises an error.
+#' See [parse_hms()] for input on a 12-hour clock.
 #'
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
-#'
-#' Character vectors are parsed with [parse_hms()],
-#' and a value that cannot be parsed is an error.
-#' See there for the accepted format and for input on a 12-hour clock.
 #'
 #' @rdname hms
 #' @param x An object.
