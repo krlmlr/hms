@@ -4,7 +4,6 @@
 # that the submission wrote, commits the development bump, and merges and closes the release pull request.
 # A run without a draft release does nothing.
 # Nightly, and by hand with `gh workflow run release-status.yaml --repo tidyverse/hms [-f dry-run=true]`.
-# Only on tidyverse/hms: in a fork, the job is skipped.
 on:
   schedule:
     - cron: "43 5 * * *"
@@ -21,7 +20,6 @@ permissions: {}
 
 jobs:
   release-status:
-    if: github.repository == 'tidyverse/hms'
     uses: krlmlr/r-release-actions/.github/workflows/release-status.yaml@main
     permissions:
       contents: write

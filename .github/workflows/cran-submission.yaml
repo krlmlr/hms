@@ -5,7 +5,6 @@
 # A submission writes a draft release, and no tag.
 # Dispatch it by hand on the release branch, or on `main` for a release made there:
 # `gh workflow run cran-submission.yaml --repo tidyverse/hms --ref <branch> [-f dry-run=true]`.
-# Only on tidyverse/hms: in a fork, the job is skipped.
 on:
   workflow_dispatch:
     inputs:
@@ -24,7 +23,6 @@ permissions: {}
 
 jobs:
   submit:
-    if: github.repository == 'tidyverse/hms'
     uses: krlmlr/r-release-actions/.github/workflows/cran-submission.yaml@main
     permissions:
       actions: read
