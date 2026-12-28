@@ -1,167 +1,425 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# hms 1.1.3.9013
+# hms 1.1.4.9030
+
+## Features
+
+### ci
+
+- Delete a PR's head branch once the PR is closed (https://github.com/cynkra/cynkratemplate/issues/169).
+
+  From https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/a0ee2279017010353792500ddf081c56027b0546
+
+### ci
+
+- Build the source tarball once per check run, check that file, and upload it (https://github.com/cynkra/cynkratemplate/issues/162).
+
+  From https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/247df549457009da1a6e8be1423701f99de49b0d
+
+### ci
+
+- Render the README by default, with `false` to opt out (https://github.com/cynkra/cynkratemplate/issues/153).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/46fd250cb717940f81466cc07fe277c1fccfb2c0
+
+## Chore
+
+- Tidy DESCRIPTION with usethis::use_tidy_description().
+
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  Staged-in: https://github.com/krlmlr/hms/pull/18
 
 ## Continuous integration
 
-- Avoid failure in fledge workflow if no changes (#156).
+- Accept snapshots even when the package masks base functions (https://github.com/cynkra/cynkratemplate/issues/174).
+
+  From https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/dca3d8b1696ae98c1910e96cce335a1fe0a4fed9
+
+- Remove reverse dependencies recursively before checking (https://github.com/cynkra/cynkratemplate/issues/173).
+
+  From https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/16697ae0c5411fd2d30744334b1f3f92511d6876
+
+- Move the common actions to their latest major versions (https://github.com/cynkra/cynkratemplate/issues/171).
+
+  From https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/a6005890c8670c1cf2567cea6a1355523e914ad2
+
+- Call the shared tarball actions at `@main` (https://github.com/cynkra/cynkratemplate/issues/167).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/5397ea5b8b61772f763af5e5ee9d53e76efc519e
+
+- Skip checks for documentation-only pull requests (https://github.com/cynkra/cynkratemplate/issues/101).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/9619022e1216252c5e38b9cc7f41a645729e2b35
+
+- Check pull requests against release branches (https://github.com/cynkra/cynkratemplate/issues/163).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/hms/commit/4ff11a53980eb5609bcec19d34720a55826e0558
 
 
-# hms 1.1.3.9012
+# hms 1.1.4.9029
+
+## Chore
+
+- Auto-update from GitHub Actions (#244).
+
+
+# hms 1.1.4.9028
+
+## Chore
+
+- Auto-update from GitHub Actions (#241).
+
+
+# hms 1.1.4.9027
+
+## Chore
+
+- Auto-update from GitHub Actions (#239).
+
+
+# hms 1.1.4.9026
+
+## Chore
+
+- Auto-update from GitHub Actions (#237).
 
 ## Continuous integration
 
-- Fetch tags for fledge workflow to avoid unnecessary NEWS entries (#154).
-
-
-# hms 1.1.3.9011
-
-## Bug fixes
-
-- Sub-second value parsing accurately (@eitsupi, #127, #128).
-
-## Continuous integration
-
-- Use larger retry count for lock-threads workflow (#152).
-
-- Ignore errors when removing pkg-config on macOS (#142).
-
-- Explicit permissions (#140).
-
-- Use styler from main branch (#138).
-
-- Need to install R on Ubuntu 24.04 (#136).
-
-- Use Ubuntu 24.04 and styler PR (#134).
-
-- Correctly detect branch protection (#130).
+- Run coverage checks after pkgdown push.
 
 ## Uncategorized
 
-- PLACEHOLDER https://github.com/tidyverse/hms/pull/16 (#16).
+- Feat(ci): Render `README.md` and `index.md` in CI (cynkra/cynkratemplate#118).
 
 
-# hms 1.1.3.9010
+# hms 1.1.4.9025
 
-## Continuous integration
+## Documentation
 
-  - Use stable pak (#129).
+- Adopt the shared README rendering configuration (@krlmlr, #230).
 
+## fledge
 
-# hms 1.1.3.9009
+- Bump version to 1.1.3.9011 (#149).
 
-## Continuous integration
+- Bump version to 1.1.3.9011 (#145).
 
-  - Trigger run (#126).
-    
-      - ci: Trigger run
-    
-      - ci: Latest changes
+- Bump version to 1.1.3.9011 (#146).
 
+- Bump version to 1.1.3.9011 (#144).
 
-# hms 1.1.3.9008
+- Bump version to 1.1.3.9011 (#150).
 
-## Continuous integration
+- Bump version to 1.1.3.9011 (#141).
 
-  - Trigger run (#124).
-
-  - Use pkgdown branch (#123).
-    
-      - ci: Use pkgdown branch
-    
-      - ci: Updates from duckdb
+- Bump version to 1.1.3.9011 (#139).
 
 
-# hms 1.1.3.9007
-
-## Continuous integration
-
-  - Install via R CMD INSTALL ., not pak (#122).
-    
-      - ci: Install via R CMD INSTALL ., not pak
-    
-      - ci: Bump version of upload-artifact action
-
-
-# hms 1.1.3.9006
+# hms 1.1.4.9024
 
 ## Chore
 
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/tidyverse/hms/actions/runs/10425483161
+- Remove Copilot setup steps.
 
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/tidyverse/hms/actions/runs/10200113283
+## Uncategorized
 
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/tidyverse/hms/actions/runs/9728444063
+- Refactor(ci): Serve the actions from this repository instead of copying them (cynkra/cynkratemplate#121).
 
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/tidyverse/hms/actions/runs/9691617778
+- Fix(ci): Keep the raw name expression out of the running job's step list (cynkra/cynkratemplate#119).
+
+- Fix(fledge): Push the bump to the default branch wherever that is allowed (cynkra/cynkratemplate#117).
+
+
+# hms 1.1.4.9023
+
+## Features
+
+### ci
+
+- Align the `revdep2`, `revdep4` and `revdepx` subsystems with `rigraph`.
 
 ## Continuous integration
 
-  - Install local package for pkgdown builds.
+- Survive an archived CRAN package, cache revdep compiles (@krlmlr, #227).
 
-  - Improve support for protected branches with fledge.
+## Uncategorized
 
-  - Improve support for protected branches, without fledge.
-
-  - Sync with latest developments.
-
-  - Use v2 instead of master.
-
-  - Inline action.
-
-  - Use dev roxygen2 and decor.
-
-  - Fix on Windows, tweak lock workflow.
-
-  - Avoid checking bashisms on Windows.
-
-  - Better commit message.
-
-  - Bump versions, better default, consume custom matrix.
-
-  - Recent updates.
+- Ci: Fail the roxygenize step on roxygen2 warnings (#111).
 
 
-# hms 1.1.3.9005
-
-- Internal changes only.
-
-
-# hms 1.1.3.9004
-
-- Internal changes only.
-
-
-# hms 1.1.3.9003
-
-- Internal changes only.
-
-
-# hms 1.1.3.9002
-
-- Merged cran-1.1.3 into main.
-
-
-# hms 1.1.3.9001
-
-- Internal changes only.
-
-
-# hms 1.1.3.9000
+# hms 1.1.4.9022
 
 ## Bug fixes
 
-- Fix method consistency, checked by R-devel.
+### ci
+
+- Backport kit fixes from `rigraph`, `duckdb-r` and `dm`.
+
+
+# hms 1.1.4.9021
+
+## Continuous integration
+
+- Wrap the commit status update into an action.
+
+- Route ccache through one-word compiler wrappers on Unix.
+
+- Name every step and restore the log entry `setup-pandoc` swallows.
+
+
+# hms 1.1.4.9020
 
 ## Chore
+
+- Use rlang instead of ellipsis (#106).
+
+## Continuous integration
+
+- Add sharded `revdep2` workflow.
+
+
+# hms 1.1.4.9019
+
+## Chore
+
+- Auto-update from GitHub Actions (#222).
+
+## Continuous integration
+
+- Remove unused pr-commands workflow.
+
+## Uncategorized
+
+- Ci: Pass workflow context through the environment, not into script text (#102).
+
+- Ci: Add a Windows arm64 (`windows-11-arm`) check on R-release (#99).
+
+
+# hms 1.1.4.9018
+
+- Ci: Run all smoke-test checks even when one fails (#97).
+
+
+# hms 1.1.4.9017
+
+## Continuous integration
+
+- Lock down `format-suggest` egress (audit → block).
+
+
+# hms 1.1.4.9016
+
+## Bug fixes
+
+### ci
+
+- Emit empty package matrix when there are no (rev)deps.
+
+
+# hms 1.1.4.9015
+
+## Continuous integration
+
+- Run on Ubuntu 26.04.
+
+- Align workflows with template.
+
+
+# hms 1.1.4.9014
+
+## Chore
+
+- Auto-update from GitHub Actions (#216).
+
+
+# hms 1.1.4.9013
+
+## Continuous integration
+
+- Update ccache-action reference.
+
+- Bump action version.
+
+
+# hms 1.1.4.9012
+
+- Ci: Unify fledge.yaml across cynkratemplate and fledge (#86).
+
+
+# hms 1.1.4.9011
+
+## Chore
+
+- Add ccache to `.gitignore` and `.Rbuildignore`.
+
+## Continuous integration
+
+- Create snapshot update PR against correct branch.
+
+- Add reference to `/apply-patch` workflow in commit message.
+
+- Clarify rationale for not deploying on schedule.
+
+- Only run fledge on pushes to main.
+
+- Tweak fledge workflow and ccache action.
+
+
+# hms 1.1.4.9010
+
+## Continuous integration
+
+- Cosmetics.
+
+- Bump action versions.
+
+- Install clang-format-21.
+
+- Align fledge workflow.
+
+- Harmonize.
+
+
+# hms 1.1.4.9009
+
+## Chore
+
+- Auto-update from GitHub Actions (#206).
+
+
+# hms 1.1.4.9008
+
+## Documentation
+
+- Update Plausible analytics snippet (@jeroenjanssens, #204).
+
+- Add "Supported By Posit" badge to website (@jeroenjanssens, #187).
+
+
+# hms 1.1.4.9007
+
+## Chore
+
+- Auto-update from GitHub Actions (#202).
+
+
+# hms 1.1.4.9006
+
+## Continuous integration
+
+- Fix comment (#200).
+
+- Tweaks (#199).
+
+- Test all R versions on branches that start with cran- (#198).
+
+
+# hms 1.1.4.9005
+
+## Continuous integration
+
+- Install binaries from r-universe for dev workflow (#196).
+
+
+# hms 1.1.4.9004
+
+## Continuous integration
+
+- Fix reviewdog and add commenting workflow (#194).
+
+
+# hms 1.1.4.9003
+
+## Continuous integration
+
+- Sync (#192).
+
+
+# hms 1.1.4.9002
+
+## Continuous integration
+
+- Sync (#190).
+
+
+# hms 1.1.4.9001
+
+- Merge tag 'v1.1.4'.
+
+- Sub-second value parsing accurately (@eitsupi, #127, #128).
+
+- `is.hms()` and `as.hms()` now warn even when called indirectly (@moodymudskipper, #121, #163).
+
+- Implement `ceiling_hms()` and `floor_hms()` (@moodymudskipper, #118, #160).
+
+- Parsing now holds the date part fixed, removing unlikely errors during clock wraparound.
+
+- Spring cleaning (@schochastics, #174, #175).
+
+- Use rlang instead of ellipsis (#106).
+
+
+# hms 1.1.4.9000
+
+## fledge
+
+- CRAN release v1.1.4 (#185).
+
+
+# hms 1.1.4
+
+## Features
+
+- Sub-second value parsing accurately (@eitsupi, #127, #128).
+
+- `is.hms()` and `as.hms()` now warn even when called indirectly (@moodymudskipper, #121, #163).
+
+- Implement `ceiling_hms()` and `floor_hms()` (@moodymudskipper, #118, #160).
+
+## Bug fixes
+
+- Parsing now holds the date part fixed, removing unlikely errors during clock wraparound.
+
+## Chore
+
+- Spring cleaning (@schochastics, #174, #175).
 
 - Use rlang instead of ellipsis (#106).
 
