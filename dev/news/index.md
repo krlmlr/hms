@@ -457,9 +457,7 @@
 - CRAN release v1.1.4
   ([\#185](https://github.com/tidyverse/hms/issues/185)).
 
-## hms 1.1.4
-
-CRAN release: 2025-10-17
+## hms 1.1.4 (2025-10-17)
 
 ### Features
 
@@ -498,9 +496,7 @@ CRAN release: 2025-10-17
 - Use rlang instead of ellipsis
   ([\#106](https://github.com/tidyverse/hms/issues/106)).
 
-## hms 1.1.3
-
-CRAN release: 2023-03-21
+## hms 1.1.3 (2023-03-21)
 
 ### Bug fixes
 
@@ -511,15 +507,11 @@ CRAN release: 2023-03-21
 - Use rlang instead of ellipsis
   ([\#106](https://github.com/tidyverse/hms/issues/106)).
 
-## hms 1.1.2
-
-CRAN release: 2022-08-19
+## hms 1.1.2 (2022-08-19)
 
 - Re-rendered documentation for compatibility with R-devel.
 
-## hms 1.1.1
-
-CRAN release: 2021-09-26
+## hms 1.1.1 (2021-09-26)
 
 - Avoid blanket import for lifecycle package for compatibility with
   upcoming rlang.
@@ -527,9 +519,7 @@ CRAN release: 2021-09-26
   ([\#101](https://github.com/tidyverse/hms/issues/101),
   [@lionel-](https://github.com/lionel-)).
 
-## hms 1.1.0
-
-CRAN release: 2021-05-17
+## hms 1.1.0 (2021-05-17)
 
 ### Breaking changes
 
@@ -557,9 +547,7 @@ CRAN release: 2021-05-17
 - Using lifecycle package
   ([\#94](https://github.com/tidyverse/hms/issues/94)).
 
-## hms 1.0.0
-
-CRAN release: 2021-01-13
+## hms 1.0.0 (2021-01-13)
 
 ### Life cycle
 
@@ -599,9 +587,7 @@ CRAN release: 2021-01-13
 - hms has been re-licensed as MIT
   ([\#86](https://github.com/tidyverse/hms/issues/86)).
 
-## hms 0.5.3
-
-CRAN release: 2020-01-08
+## hms 0.5.3 (2020-01-08)
 
 - Use `vec_default_ptype2()`, remove `vec_ptype2.hms.unspecified()`
   ([\#80](https://github.com/tidyverse/hms/issues/80),
@@ -614,24 +600,18 @@ CRAN release: 2020-01-08
 
 - Internal changes only.
 
-## hms 0.5.2
-
-CRAN release: 2019-10-30
+## hms 0.5.2 (2019-10-30)
 
 - Work around parsing error that occurs on DST changeover dates
   (<https://bugs.r-project.org/bugzilla/show_bug.cgi?id=16764>).
 
-## hms 0.5.1
-
-CRAN release: 2019-08-23
+## hms 0.5.1 (2019-08-23)
 
 - Lossy casts from `character` vectors to `hms` now also trigger a
   warning if the cast succeeds in the first element of the vector but
   fails for other elements.
 
-## hms 0.5.0
-
-CRAN release: 2019-07-09
+## hms 0.5.0 (2019-07-09)
 
 ### Breaking changes
 
@@ -669,24 +649,18 @@ CRAN release: 2019-07-09
   ([\#58](https://github.com/tidyverse/hms/issues/58),
   [@evanhaldane](https://github.com/evanhaldane)).
 
-## hms 0.4.2
-
-CRAN release: 2018-03-10
+## hms 0.4.2 (2018-03-10)
 
 - Adapted tests to pillar 1.2.1.
 
-## hms 0.4.1
-
-CRAN release: 2018-01-24
+## hms 0.4.1 (2018-01-24)
 
 - Preserve `NA` when converting to `character`
   ([\#51](https://github.com/tidyverse/hms/issues/51),
   [@jeroen](https://github.com/jeroen)).
 - Adapted tests to pillar 1.1.0.
 
-## hms 0.4.0
-
-CRAN release: 2017-11-22
+## hms 0.4.0 (2017-11-23)
 
 ### Breaking changes
 
@@ -745,9 +719,7 @@ CRAN release: 2017-11-22
   character argument
   ([\#29](https://github.com/tidyverse/hms/issues/29)).
 
-## hms 0.3
-
-CRAN release: 2016-11-22
+## hms 0.3 (2016-11-22)
 
 - Fix `lubridate` test for compatibility with 1.6.0
   ([\#23](https://github.com/tidyverse/hms/issues/23),
@@ -755,9 +727,7 @@ CRAN release: 2016-11-22
 - NA values are formatted as `NA`
   ([\#22](https://github.com/tidyverse/hms/issues/22)).
 
-## hms 0.2
-
-CRAN release: 2016-06-17
+## hms 0.2 (2016-06-17)
 
 Minor fixes and improvements.
 
@@ -774,9 +744,7 @@ Minor fixes and improvements.
   values trailing zeros are shown
   ([\#17](https://github.com/tidyverse/hms/issues/17)).
 
-## hms 0.1
-
-CRAN release: 2016-05-02
+## hms 0.1 (2016-05-02)
 
 First CRAN release.
 
