@@ -75,6 +75,12 @@ The following example showcases ways of using the `hms` class standalone or as a
 
 ``` r
 library(hms)
+#> Registered S3 methods overwritten by 'hms':
+#>   method   from
+#>   +.Date   base
+#>   +.POSIXt base
+#>   -.Date   base
+#>   -.POSIXt base
 
 hms(56, 34, 12)
 #> 12:34:56

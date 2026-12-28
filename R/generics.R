@@ -13,7 +13,9 @@ Ops.hms <- function(e1, e2) {
     return(base::`+.Date`(e1, e2))
   } else if (.Generic == "-" && inherits(e1, "Date")) {
     return(base::`-.Date`(e1, e2))
-  } else if (.Generic == "+" && (inherits(e1, "POSIXt") || inherits(e2, "POSIXt"))) {
+  } else if (
+    .Generic == "+" && (inherits(e1, "POSIXt") || inherits(e2, "POSIXt"))
+  ) {
     return(base::`+.POSIXt`(e1, e2))
   } else if (.Generic == "-" && inherits(e1, "POSIXt")) {
     return(base::`-.POSIXt`(e1, e2))
