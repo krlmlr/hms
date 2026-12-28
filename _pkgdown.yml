@@ -17,6 +17,9 @@ template:
 development:
   mode: auto
 
+news:
+  cran_dates: false
+
 home:
   links:
   - text: Learn more
