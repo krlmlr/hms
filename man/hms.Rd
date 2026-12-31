@@ -72,6 +72,7 @@ For arguments of type \link{POSIXct} and \link{POSIXlt}, \code{as_hms()} does no
 Use \code{\link[lubridate:with_tz]{lubridate::with_tz()}} and \code{\link[lubridate:force_tz]{lubridate::force_tz()}} as necessary.
 
 Character vectors are parsed with \code{\link[=parse_hms]{parse_hms()}}.
+Periods from lubridate are accepted, unless they have years or months.
 
 For \code{seq()}, give \code{length.out} or \code{along.with} by name, or by position after a non-\code{NULL} \code{by}.
 With \code{by} and a length, an omitted \code{from} or \code{to} is computed from the other one.
