@@ -5,6 +5,10 @@
 #' `NA` values are supported.
 #'
 #' `parse_hms()` accepts values of the form `"HH:MM:SS"`, with optional fractional seconds.
+#'
+#' @details
+#' Parsing uses [strptime()], see there for details.
+#'
 #' @param x A character vector
 #' @return An object of class [hms].
 #'
@@ -12,6 +16,9 @@
 #' @examples
 #' parse_hms("12:34:56")
 #' parse_hms("12:34:56.789")
+#'
+#' # Input on a 12-hour clock
+#' as_hms(strptime("01:00:00 PM", format = "%I:%M:%S %p", tz = "UTC"))
 parse_hms <- function(x) {
   parse_time(x, format = "%H:%M:%OS")
 }
