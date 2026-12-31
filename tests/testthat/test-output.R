@@ -6,10 +6,9 @@ test_that("format() of empty input is empty", {
 })
 
 test_that("print() of empty input shows a placeholder", {
-  expect_output(
-    expect_identical(print(hms()), hms()),
-    "^hms\\(\\)$"
-  )
+  expect_output(out <- expect_invisible(print(hms())), "^hms\\(\\)$")
+  expect_identical(out, hms())
+  expect_output(expect_invisible(print(hms(1))), "^00:00:01$")
   expect_identical(capture.output(print(hms())), "hms()")
   expect_identical(capture.output(hms(1:3)[0]), "hms()")
 })
@@ -24,6 +23,14 @@ test_that("empty input in a data frame and a tibble", {
   skip_if_not_installed("tibble")
   tbl <- tibble::tibble(a = hms())
   expect_output(print(tbl), "<time>", fixed = TRUE)
+})
+
+test_that("empty input in knitr::kable()", {
+  skip_if_not_installed("knitr")
+  expect_identical(
+    as.character(knitr::kable(data.frame(a = hms()), format = "pipe")),
+    c("|a  |", "|:--|")
+  )
 })
 
 test_that("output", {
