@@ -72,3 +72,10 @@ test_that("coercion out", {
   df$b <- hms(hours = df$a)
   expect_identical(df, data.frame(a = 1:3, b = hms(hours = 1:3)))
 })
+
+test_that("coercion from character names the expected format", {
+  expect_snapshot(error = TRUE, {
+    as_hms("08:00")
+    as_hms(c("12:34:56", "08:00", NA))
+  })
+})
