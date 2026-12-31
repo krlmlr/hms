@@ -27,6 +27,9 @@ These functions convert character vectors to objects of the \link{hms} class.
 Parsing uses \code{\link[=strptime]{strptime()}}, see there for details.
 Markers of a 12-hour clock such as \code{"PM"} are not interpreted,
 use \code{\link[=strptime]{strptime()}} directly for such input.
+
+Durations of more than a day, such as \code{"25:00:00"}, result in \code{NA}.
+Parse them with \code{\link[lubridate:hms]{lubridate::hms()}}, see the examples.
 }
 \examples{
 parse_hms("12:34:56")
@@ -34,5 +37,10 @@ parse_hms("12:34:56.789")
 
 # Input on a 12-hour clock
 as_hms(strptime("01:00:00 PM", format = "\%I:\%M:\%S \%p", tz = "UTC"))
+\dontshow{if (rlang::is_installed("lubridate")) withAutoprint(\{ # examplesIf}
+
+# Durations of more than a day
+as_hms(lubridate::period_to_seconds(lubridate::hms("25:00:00")))
+\dontshow{\}) # examplesIf}
 parse_hm("12:34")
 }

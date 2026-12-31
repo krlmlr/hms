@@ -11,6 +11,9 @@
 #' Markers of a 12-hour clock such as `"PM"` are not interpreted,
 #' use [strptime()] directly for such input.
 #'
+#' Durations of more than a day, such as `"25:00:00"`, result in `NA`.
+#' Parse them with [lubridate::hms()], see the examples.
+#'
 #' @param x A character vector
 #' @return An object of class [hms].
 #'
@@ -21,6 +24,10 @@
 #'
 #' # Input on a 12-hour clock
 #' as_hms(strptime("01:00:00 PM", format = "%I:%M:%S %p", tz = "UTC"))
+#' @examplesIf rlang::is_installed("lubridate")
+#'
+#' # Durations of more than a day
+#' as_hms(lubridate::period_to_seconds(lubridate::hms("25:00:00")))
 parse_hms <- function(x) {
   parse_time(x, format = "%H:%M:%OS")
 }
