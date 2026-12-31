@@ -32,7 +32,7 @@ vec_cast.difftime.hms <- function(x, to, ...) {
   # as.difftime() doesn't change the class
   class(x) <- "difftime"
   # Converting the units drops the names.
-  vec_set_names(vec_cast(x, to, ...), nms)
+  set_names_if_any(vec_cast(x, to, ...), nms)
 }
 
 #' @method vec_cast.hms POSIXct
@@ -99,7 +99,12 @@ vec_cast.hms.character <- function(x, to, ..., call = caller_env()) {
 #' @method vec_cast.character hms
 #' @export
 vec_cast.character.hms <- function(x, to, ...) {
-  vec_set_names(format_hms(x), names(x))
+  set_names_if_any(format_hms(x), names(x))
+}
+
+# vec_set_names() with `NULL` clears the row names of a matrix.
+set_names_if_any <- function(x, names) {
+  if (is.null(names)) x else vec_set_names(x, names)
 }
 
 # Requires vctrs > 0.1.0

@@ -156,3 +156,16 @@ test_that("casts to and from hms add no names to unnamed input", {
   )
   expect_null(names(as.POSIXlt(x)))
 })
+
+test_that("casts from an hms matrix keep the row names", {
+  x <- structure(
+    matrix(c(1, 2), 2, dimnames = list(c("r", "s"), NULL)),
+    units = "secs",
+    class = c("hms", "difftime")
+  )
+  expect_identical(rownames(as.character(x)), c("r", "s"))
+  expect_identical(
+    rownames(vctrs::vec_cast(x, vctrs::new_duration(units = "secs"))),
+    c("r", "s")
+  )
+})
