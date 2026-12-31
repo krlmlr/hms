@@ -198,3 +198,30 @@ test_that("rounding functions accept hms and difftime in `secs`", {
     hms(55, 34, 12)
   )
 })
+
+test_that("errors about `digits` name the called function", {
+  expect_snapshot(error = TRUE, {
+    digits_to_secs(0.5)
+  })
+  expect_snapshot(error = TRUE, {
+    round_hms(parse_hms("12:34:56"), digits = 0.5)
+  })
+  expect_snapshot(error = TRUE, {
+    trunc_hms(parse_hms("12:34:56"), digits = 0.5)
+  })
+  expect_snapshot(error = TRUE, {
+    ceiling_hms(parse_hms("12:34:56"), digits = 0.5)
+  })
+  expect_snapshot(error = TRUE, {
+    floor_hms(parse_hms("12:34:56"), digits = 0.5)
+  })
+})
+
+test_that("errors about `secs` and `digits` name the called function", {
+  expect_snapshot(error = TRUE, {
+    round_hms(parse_hms("12:34:56"))
+  })
+  expect_snapshot(error = TRUE, {
+    round_hms(parse_hms("12:34:56"), secs = 60, digits = -2)
+  })
+})
