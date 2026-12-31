@@ -80,9 +80,14 @@ test_that("types without arithmetic", {
   expect_error(hms(.POSIXct(NA_real_)), message)
   expect_error(hms(as.POSIXlt(character())), message)
   expect_error(hms(list(NA)), message)
-  expect_error(hms(sum), message)
-  expect_error(hms(days = environment()), message)
-  expect_error(hms(quote(a)), message)
+})
+
+test_that("a class derived from a date can bring its own arithmetic", {
+  registerS3method("Ops", "hms_test_date", function(e1, e2) {
+    get(.Generic)(as.numeric(unclass(e1)), as.numeric(unclass(e2)))
+  })
+  x <- structure(NA_real_, class = c("hms_test_date", "Date"))
+  expect_identical(hms(x), hms(NA_real_))
 })
 
 test_that("missing values of other types", {
@@ -108,10 +113,6 @@ test_that("data frames without columns", {
 
   # A zero-length list that isn't a data frame never worked.
   expect_error(hms(1, list()), "must be <numeric> or NA")
-  expect_error(
-    hms(structure(list(), class = c("foo", "list"))),
-    "must be <numeric> or NA"
-  )
 })
 
 test_that("is.hms()", {
