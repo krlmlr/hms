@@ -16,7 +16,7 @@ test_that("print() of empty input shows a placeholder", {
 test_that("empty input in a data frame and a tibble", {
   df <- data.frame(a = hms())
   # A placeholder string makes format.data.frame() warn here.
-  expect_no_warning(out <- format(df))
+  expect_warning(out <- format(df), NA)
   expect_identical(as.character(out$a), character())
   expect_output(print(df), "0 rows")
 
