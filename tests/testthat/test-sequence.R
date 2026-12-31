@@ -112,3 +112,49 @@ test_that("seq.hms treats `NULL` as a supplied length", {
     "'length.out' must be of length 1"
   )
 })
+
+test_that("seq.hms takes a length by position when `by` is given", {
+  expect_identical(seq(hms(5), , hms(1), 3), hms(c(5, 6, 7)))
+  expect_identical(seq(hms(5), , hms(-1), , 1:3), hms(c(5, 4, 3)))
+  expect_identical(seq(hms(5), , hms(1), along = 1:3), hms(c(5, 6, 7)))
+  expect_identical(seq(hms(5), , hms(1), 0), hms())
+})
+
+test_that("seq.hms works with `by` and a length when `from` is missing", {
+  expected <- hms(c(3, 4, 5))
+  expect_identical(seq(to = hms(5), by = hms(1), length.out = 3), expected)
+  expect_identical(seq(to = hms(5), by = hms(1), along.with = 1:3), expected)
+  expect_identical(seq(to = hms(5), by = hms(1), length = 3), expected)
+  expect_identical(seq(to = hms(5), by = hms(1), 3), expected)
+  expect_identical(seq(to = hms(5), by = hms(1), along.with = NULL), hms())
+
+  # With both ends missing, `from` keeps its default.
+  expect_identical(seq(by = hms(1), length.out = 3), hms(c(1, 2, 3)))
+  # Without `by`, `from` keeps its default, too.
+  expect_identical(seq(to = hms(5), length.out = 3), hms(c(1, 3, 5)))
+})
+
+test_that("seq.hms needs a single `by` for a length", {
+  by <- hms(c(1, 2))
+  message <- "`by` must be of length 1"
+  expect_error(seq(hms(5), by = by, length.out = 3), message)
+  expect_error(seq(hms(5), by = by, length.out = 1), message)
+  expect_error(seq(hms(5), by = hms(), along.with = 1:3), message)
+  expect_error(seq(to = hms(5), by = by, length.out = 3), message)
+
+  # An empty sequence doesn't use `by`, and these calls worked before.
+  expect_identical(seq(hms(5), by = by, length.out = 0), hms())
+  expect_identical(seq(to = hms(5), by = by, along.with = NULL), hms())
+  expect_identical(seq(hms(0), hms(0), by = by), hms(0))
+})
+
+test_that("seq.hms rejects `from`, `to`, `by` and a length together", {
+  expect_error(seq(hms(1), hms(4), hms(2), 3), "too many")
+  expect_error(seq(hms(1), hms(4), by = hms(2), length.out = 3), "too many")
+})
+
+test_that("seq.hms takes a fourth argument as `by` when `by` is `NULL`", {
+  # This worked before, so that `length.out` can't be an argument of `seq.hms()`.
+  expect_identical(seq(hms(1), hms(4), NULL, 2), hms(c(1, 3)))
+  expect_identical(seq(hms(1), hms(4), , 2), hms(c(1, 3)))
+})
