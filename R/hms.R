@@ -47,11 +47,6 @@ hms <- function(seconds = NULL, minutes = NULL, hours = NULL, days = NULL) {
     days = days
   )
 
-  # `data_frame()` has its own error for functions, environments, and other non-vectors.
-  if (!all(map_lgl(args, function(x) is.null(x) || vec_is(x)))) {
-    abort_numeric_or_na(error_call)
-  }
-
   args_df <- data_frame(!!!args, .error_call = error_call)
   args[names(args_df)] <- as.list(args_df)
 
