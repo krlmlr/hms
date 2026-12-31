@@ -76,10 +76,10 @@ vec_cast.integer.hms <- function(x, to, ...) as.integer(vec_data(x))
 
 #' @method vec_cast.hms character
 #' @export
-vec_cast.hms.character <- function(x, to, ...) {
+vec_cast.hms.character <- function(x, to, ..., call = caller_env()) {
   ret <- parse_hms(x)
   lossy <- is.na(ret) & !is.na(x)
-  abort_lossy_cast(x, to, ..., lossy = lossy)
+  abort_lossy_cast(x, to, ..., lossy = lossy, call = call)
   ret
 }
 
@@ -99,20 +99,23 @@ vec_default_cast_old <- function(x, to, ...) {
   }
 }
 
-abort_lossy_cast <- function(x, to, ..., lossy) {
+abort_lossy_cast <- function(x, to, ..., lossy, call = caller_env()) {
   problems <- which(lossy)
   if (is_empty(problems)) {
     return()
   }
 
-  abort(c(
-    paste0(
-      "Lossy cast from <character> to <hms> at position(s) ",
-      commas(problems)
+  abort(
+    c(
+      paste0(
+        "Lossy cast from <character> to <hms> at position(s) ",
+        commas(problems)
+      ),
+      i = 'Expected format "HH:MM:SS".',
+      i = 'Parse strings without seconds, "HH:MM", with `parse_hm()`.'
     ),
-    i = 'Expected format "HH:MM:SS".',
-    i = 'Parse strings without seconds, "HH:MM", with `parse_hm()`.'
-  ))
+    call = call
+  )
 }
 
 commas <- function(problems) {
