@@ -20,7 +20,7 @@ Imports:
     methods,
     pkgconfig,
     rlang (>= 1.0.2),
-    vctrs (>= 0.3.8)
+    vctrs (>= 0.5.0)
 Suggests:
     crayon,
     knitr,
