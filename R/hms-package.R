@@ -5,7 +5,6 @@
 
 ## usethis namespace: start
 #' @importFrom cli cli_abort
-#' @importFrom cli cli_text
 #' @importFrom cli cli_warn
 #' @importFrom lifecycle deprecate_soft
 #' @importFrom lifecycle deprecate_warn
