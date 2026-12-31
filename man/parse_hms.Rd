@@ -23,8 +23,14 @@ These functions convert character vectors to objects of the \link{hms} class.
 
 \code{parse_hm()} accepts values of the form \code{"HH:MM"}.
 }
+\details{
+Parsing uses \code{\link[=strptime]{strptime()}}, see there for details.
+}
 \examples{
 parse_hms("12:34:56")
 parse_hms("12:34:56.789")
+
+# Input on a 12-hour clock
+as_hms(strptime("01:00:00 PM", format = "\%I:\%M:\%S \%p", tz = "UTC"))
 parse_hm("12:34")
 }
