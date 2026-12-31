@@ -121,10 +121,15 @@ No bounds checking is performed.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>For <code>hms()</code>, all arguments must have the same length or be <code>NULL</code>.  Odd combinations
+    <p>In a tibble, the hours are omitted if they are zero for all values in a column.</p>
+<p>For <code>hms()</code>, all arguments must have the same length or be <code>NULL</code>.  Odd combinations
 (e.g., passing only <code>seconds</code> and <code>hours</code> but not <code>minutes</code>) are rejected.</p>
 <p>For arguments of type <a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">POSIXct</a> and <a href="https://rdrr.io/r/base/DateTimeClasses.html" class="external-link">POSIXlt</a>, <code>as_hms()</code> does not perform timezone conversion.
 Use <code><a href="https://lubridate.tidyverse.org/reference/with_tz.html" class="external-link">lubridate::with_tz()</a></code> and <code><a href="https://lubridate.tidyverse.org/reference/force_tz.html" class="external-link">lubridate::force_tz()</a></code> as necessary.</p>
+<p>Character vectors are parsed with <code><a href="parse_hms.html">parse_hms()</a></code>.
+Periods from lubridate are accepted, unless they have years or months.</p>
+<p>For <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code>, give <code>length.out</code> or <code>along.with</code> by name, or by position after a non-<code>NULL</code> <code>by</code>.
+With <code>by</code> and a length, an omitted <code>from</code> or <code>to</code> is computed from the other one.</p>
     </div>
 
     <div class="section level2">
@@ -148,7 +153,7 @@ Use <code><a href="https://lubridate.tidyverse.org/reference/with_tz.html" class
 <span class="r-in"><span><span class="fu">as_hms</span><span class="op">(</span><span class="st">"12:34:56"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12:34:56</span>
 <span class="r-in"><span><span class="fu">as_hms</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11:50:36.42886</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17:05:46.052711</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct</a></span><span class="op">(</span><span class="fu">hms</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "1970-01-01 00:00:01 UTC"</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fu">hms</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>

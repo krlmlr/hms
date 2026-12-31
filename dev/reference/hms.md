@@ -75,6 +75,9 @@ seq(from = hms(1), to = hms(1), by = NULL, ...)
 
 ## Details
 
+In a tibble, the hours are omitted if they are zero for all values in a
+column.
+
 For `hms()`, all arguments must have the same length or be `NULL`. Odd
 combinations (e.g., passing only `seconds` and `hours` but not
 `minutes`) are rejected.
@@ -87,6 +90,14 @@ not perform timezone conversion. Use
 and
 [`lubridate::force_tz()`](https://lubridate.tidyverse.org/reference/force_tz.html)
 as necessary.
+
+Character vectors are parsed with
+[`parse_hms()`](https://hms.tidyverse.org/dev/reference/parse_hms.md).
+Periods from lubridate are accepted, unless they have years or months.
+
+For [`seq()`](https://rdrr.io/r/base/seq.html), give `length.out` or
+`along.with` by name, or by position after a non-`NULL` `by`. With `by`
+and a length, an omitted `from` or `to` is computed from the other one.
 
 ## Examples
 
@@ -110,7 +121,7 @@ as_hms(1)
 as_hms("12:34:56")
 #> 12:34:56
 as_hms(Sys.time())
-#> 11:50:36.42886
+#> 17:05:46.052711
 as.POSIXct(hms(1))
 #> [1] "1970-01-01 00:00:01 UTC"
 data.frame(a = hms(1))

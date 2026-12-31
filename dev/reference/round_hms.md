@@ -24,16 +24,25 @@ floor_hms(x, secs = NULL, digits = NULL)
 - secs:
 
   Multiple of seconds, a positive numeric. Values less than one are
-  supported
+  supported. An [hms](https://hms.tidyverse.org/dev/reference/hms.md) or
+  [difftime](https://rdrr.io/r/base/difftime.html) object is also
+  accepted and converted to seconds according to its units.
 
 - digits:
 
-  Number of digits, a whole number. Negative numbers are supported.
+  Number of digits, a single whole number. Negative numbers are
+  supported, see
+  [`digits_to_secs()`](https://hms.tidyverse.org/dev/reference/digits_to_secs.md)
+  for how digits map to seconds.
 
 ## Value
 
 The input, rounded or truncated to the nearest multiple of `secs` (or
 number of `digits`)
+
+## See also
+
+[`digits_to_secs()`](https://hms.tidyverse.org/dev/reference/digits_to_secs.md)
 
 ## Examples
 
@@ -44,6 +53,10 @@ round_hms(as_hms("12:34:56"), 60)
 #> 12:35:00
 round_hms(as_hms("12:34:56.78"), 0.25)
 #> 12:34:56.75
+round_hms(as_hms("12:34:56"), hms(minutes = 1))
+#> 12:35:00
+round_hms(as_hms("12:34:56"), as.difftime(15, units = "mins"))
+#> 12:30:00
 round_hms(as_hms("12:34:56.78"), digits = 1)
 #> 12:34:56.8
 round_hms(as_hms("12:34:56.78"), digits = -2)

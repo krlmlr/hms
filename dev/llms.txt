@@ -169,6 +169,8 @@ as_hms(times_num)
   [`ceiling_hms()`](https://hms.tidyverse.org/dev/reference/round_hms.md)
   [`floor_hms()`](https://hms.tidyverse.org/dev/reference/round_hms.md)
   : Round an hms object
+- [`digits_to_secs()`](https://hms.tidyverse.org/dev/reference/digits_to_secs.md)
+  : Convert digits to seconds
 
 ## Package documentation
 

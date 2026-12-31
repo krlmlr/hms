@@ -67,6 +67,14 @@ parse_hm() accepts values of the form &quot;HH:MM&quot;."><meta property="og:ima
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class <a href="hms.html">hms</a>.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Parsing uses <code><a href="https://rdrr.io/r/base/strptime.html" class="external-link">strptime()</a></code>, see there for details.</p>
+<p>Durations of more than a day, such as <code>"25:00:00"</code>, and negative ones result in <code>NA</code>.
+Parse durations of more than a day with <code><a href="https://lubridate.tidyverse.org/reference/hms.html" class="external-link">lubridate::hms()</a></code>, see the examples.
+Do not use it for negative durations,
+see <a href="https://github.com/tidyverse/lubridate/issues/511" class="external-link">https://github.com/tidyverse/lubridate/issues/511</a> for the explanation.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -74,6 +82,14 @@ parse_hm() accepts values of the form &quot;HH:MM&quot;."><meta property="og:ima
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12:34:56</span>
 <span class="r-in"><span><span class="fu">parse_hms</span><span class="op">(</span><span class="st">"12:34:56.789"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12:34:56.789</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Input on a 12-hour clock</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="hms.html">as_hms</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/strptime.html" class="external-link">strptime</a></span><span class="op">(</span><span class="st">"01:00:00 PM"</span>, format <span class="op">=</span> <span class="st">"%I:%M:%S %p"</span>, tz <span class="op">=</span> <span class="st">"UTC"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13:00:00</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Durations of more than a day</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="hms.html">as_hms</a></span><span class="op">(</span><span class="fu">lubridate</span><span class="fu">::</span><span class="fu"><a href="https://lubridate.tidyverse.org/reference/hms.html" class="external-link">hms</a></span><span class="op">(</span><span class="st">"25:00:00"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25:00:00</span>
 <span class="r-in"><span><span class="fu">parse_hm</span><span class="op">(</span><span class="st">"12:34"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12:34:00</span>
 </code></pre></div>

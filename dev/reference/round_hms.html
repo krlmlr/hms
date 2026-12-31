@@ -60,17 +60,24 @@
 
 <dt id="arg-secs">secs<a class="anchor" aria-label="anchor" href="#arg-secs"></a></dt>
 <dd><p>Multiple of seconds, a positive numeric.
-Values less than one are supported</p></dd>
+Values less than one are supported.
+An <a href="hms.html">hms</a> or <a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a> object is also accepted
+and converted to seconds according to its units.</p></dd>
 
 
 <dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
-<dd><p>Number of digits, a whole number.
-Negative numbers are supported.</p></dd>
+<dd><p>Number of digits, a single whole number.
+Negative numbers are supported,
+see <code><a href="digits_to_secs.html">digits_to_secs()</a></code> for how digits map to seconds.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The input, rounded or truncated to the nearest multiple of <code>secs</code> (or number of <code>digits</code>)</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="digits_to_secs.html">digits_to_secs()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -81,6 +88,10 @@ Negative numbers are supported.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12:35:00</span>
 <span class="r-in"><span><span class="fu">round_hms</span><span class="op">(</span><span class="fu"><a href="hms.html">as_hms</a></span><span class="op">(</span><span class="st">"12:34:56.78"</span><span class="op">)</span>, <span class="fl">0.25</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12:34:56.75</span>
+<span class="r-in"><span><span class="fu">round_hms</span><span class="op">(</span><span class="fu"><a href="hms.html">as_hms</a></span><span class="op">(</span><span class="st">"12:34:56"</span><span class="op">)</span>, <span class="fu"><a href="hms.html">hms</a></span><span class="op">(</span>minutes <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12:35:00</span>
+<span class="r-in"><span><span class="fu">round_hms</span><span class="op">(</span><span class="fu"><a href="hms.html">as_hms</a></span><span class="op">(</span><span class="st">"12:34:56"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/difftime.html" class="external-link">as.difftime</a></span><span class="op">(</span><span class="fl">15</span>, units <span class="op">=</span> <span class="st">"mins"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12:30:00</span>
 <span class="r-in"><span><span class="fu">round_hms</span><span class="op">(</span><span class="fu"><a href="hms.html">as_hms</a></span><span class="op">(</span><span class="st">"12:34:56.78"</span><span class="op">)</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12:34:56.8</span>
 <span class="r-in"><span><span class="fu">round_hms</span><span class="op">(</span><span class="fu"><a href="hms.html">as_hms</a></span><span class="op">(</span><span class="st">"12:34:56.78"</span><span class="op">)</span>, digits <span class="op">=</span> <span class="op">-</span><span class="fl">2</span><span class="op">)</span></span></span>
