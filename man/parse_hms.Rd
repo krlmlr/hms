@@ -25,8 +25,6 @@ These functions convert character vectors to objects of the \link{hms} class.
 }
 \details{
 Parsing uses \code{\link[=strptime]{strptime()}}, see there for details.
-Markers of a 12-hour clock such as \code{"PM"} are not interpreted,
-use \code{\link[=strptime]{strptime()}} directly for such input.
 }
 \examples{
 parse_hms("12:34:56")

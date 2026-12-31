@@ -8,8 +8,6 @@
 #'
 #' @details
 #' Parsing uses [strptime()], see there for details.
-#' Markers of a 12-hour clock such as `"PM"` are not interpreted,
-#' use [strptime()] directly for such input.
 #'
 #' @param x A character vector
 #' @return An object of class [hms].
