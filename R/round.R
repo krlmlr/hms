@@ -114,15 +114,7 @@ secs_or_digits <- function(secs, digits, call = caller_env()) {
 #'   Negative numbers are supported.
 #'   Missing and infinite values, vectors of a length other than one
 #'   and classed objects such as factors and dates are an error.
-#' @return A double vector of length one without attributes,
-#'   the number of seconds that corresponds to `digits`.
-#'   The result is `10^-digits` for `digits` of `-1` and above,
-#'   `60` for `-2`, `600` for `-3`,
-#'   and `3600 * 10^(-digits - 4)` for `-4` and below.
-#'   It is positive and finite for `digits` between `-308` and `323`.
-#'   Beyond that range it leaves the range of a double:
-#'   the result is `0` for `digits` of `324` and above
-#'   and `Inf` for `digits` of `-309` and below.
+#' @return A number of seconds, a double vector of length one.
 #' @seealso [round_hms()]
 #' @export
 #' @examples
