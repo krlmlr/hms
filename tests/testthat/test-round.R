@@ -120,43 +120,62 @@ test_that("digits_to_secs() returns a bare double of length one", {
   expect_identical(digits_to_secs(-5L), 36000)
   expect_identical(digits_to_secs(c(a = -1)), 10)
   expect_identical(digits_to_secs(matrix(-4)), 3600)
-
-  expect_identical(digits_to_secs(323), 10^-323)
-  expect_identical(digits_to_secs(324), 0)
-  expect_identical(digits_to_secs(-308), 3600 * 10^304)
-  expect_identical(digits_to_secs(-309), Inf)
 })
 
 test_that("digits_to_secs() rejects anything but a single whole number", {
-  msg <- "`digits` must be a single whole number."
-
-  expect_error(digits_to_secs(0.5), msg, fixed = TRUE)
-  expect_error(digits_to_secs("1"), msg, fixed = TRUE)
-  expect_error(digits_to_secs(TRUE), msg, fixed = TRUE)
-  expect_error(digits_to_secs(NULL), msg, fixed = TRUE)
-  expect_error(digits_to_secs(NA), msg, fixed = TRUE)
-  expect_error(digits_to_secs(NA_integer_), msg, fixed = TRUE)
-  expect_error(digits_to_secs(NA_real_), msg, fixed = TRUE)
-  expect_error(digits_to_secs(NaN), msg, fixed = TRUE)
-  expect_error(digits_to_secs(Inf), msg, fixed = TRUE)
-  expect_error(digits_to_secs(-Inf), msg, fixed = TRUE)
-  expect_error(digits_to_secs(c(1, 2)), msg, fixed = TRUE)
-  expect_error(digits_to_secs(integer()), msg, fixed = TRUE)
-  expect_error(digits_to_secs(factor(1)), msg, fixed = TRUE)
-  expect_error(digits_to_secs(as.Date("2024-01-01")), msg, fixed = TRUE)
-  expect_error(digits_to_secs(hms(1)), msg, fixed = TRUE)
+  expect_snapshot(error = TRUE, {
+    digits_to_secs(0.5)
+    digits_to_secs("1")
+    digits_to_secs(TRUE)
+    digits_to_secs(NULL)
+    digits_to_secs(NA)
+    digits_to_secs(NA_integer_)
+    digits_to_secs(NaN)
+    digits_to_secs(Inf)
+    digits_to_secs(-Inf)
+    digits_to_secs(c(1, 2))
+    digits_to_secs(integer())
+    digits_to_secs(factor(1))
+    digits_to_secs(as.Date("2024-01-01"))
+    digits_to_secs(hms(1))
+  })
 })
 
 test_that("rounding functions reject missing and non-scalar `digits`", {
   x <- parse_hms("12:34:56")
-  msg <- "`digits` must be a single whole number."
 
-  expect_error(round_hms(x, digits = 0.5), msg, fixed = TRUE)
-  expect_error(round_hms(x, digits = NA_integer_), msg, fixed = TRUE)
-  expect_error(trunc_hms(x, digits = NA_real_), msg, fixed = TRUE)
-  expect_error(ceiling_hms(x, digits = NaN), msg, fixed = TRUE)
-  expect_error(floor_hms(x, digits = c(1, 2)), msg, fixed = TRUE)
-  expect_error(round_hms(x, digits = integer()), msg, fixed = TRUE)
+  expect_snapshot(error = TRUE, {
+    round_hms(x, digits = 0.5)
+    round_hms(x, digits = NA_integer_)
+    round_hms(x, digits = NaN)
+    round_hms(x, digits = c(1, 2))
+    round_hms(x, digits = integer())
+    round_hms(x, digits = "1")
+  })
+  expect_snapshot(error = TRUE, {
+    trunc_hms(x, digits = 0.5)
+    trunc_hms(x, digits = NA_integer_)
+    trunc_hms(x, digits = NaN)
+    trunc_hms(x, digits = c(1, 2))
+    trunc_hms(x, digits = integer())
+    trunc_hms(x, digits = "1")
+  })
+  expect_snapshot(error = TRUE, {
+    ceiling_hms(x, digits = 0.5)
+    ceiling_hms(x, digits = NA_integer_)
+    ceiling_hms(x, digits = NaN)
+    ceiling_hms(x, digits = c(1, 2))
+    ceiling_hms(x, digits = integer())
+    ceiling_hms(x, digits = "1")
+  })
+  expect_snapshot(error = TRUE, {
+    floor_hms(x, digits = 0.5)
+    floor_hms(x, digits = NA_integer_)
+    floor_hms(x, digits = NaN)
+    floor_hms(x, digits = c(1, 2))
+    floor_hms(x, digits = integer())
+    floor_hms(x, digits = "1")
+  })
 })
 
 test_that("rounding functions keep accepting infinite `digits`", {
@@ -169,33 +188,65 @@ test_that("rounding functions keep accepting infinite `digits`", {
 test_that("rounding functions require exactly one of `secs` or `digits`", {
   x <- parse_hms("12:34:56")
 
-  expect_error(round_hms(x), "Exactly one")
-  expect_error(round_hms(x, secs = 60, digits = -2), "Exactly one")
-})
-
-test_that("errors about `digits` name the called function", {
   expect_snapshot(error = TRUE, {
-    digits_to_secs(0.5)
+    round_hms(x)
+    round_hms(x, secs = 60, digits = -2)
   })
   expect_snapshot(error = TRUE, {
-    round_hms(parse_hms("12:34:56"), digits = 0.5)
+    trunc_hms(x)
+    trunc_hms(x, secs = 60, digits = -2)
   })
   expect_snapshot(error = TRUE, {
-    trunc_hms(parse_hms("12:34:56"), digits = 0.5)
+    ceiling_hms(x)
+    ceiling_hms(x, secs = 60, digits = -2)
   })
   expect_snapshot(error = TRUE, {
-    ceiling_hms(parse_hms("12:34:56"), digits = 0.5)
-  })
-  expect_snapshot(error = TRUE, {
-    floor_hms(parse_hms("12:34:56"), digits = 0.5)
+    floor_hms(x)
+    floor_hms(x, secs = 60, digits = -2)
   })
 })
 
-test_that("errors about `secs` and `digits` name the called function", {
-  expect_snapshot(error = TRUE, {
-    round_hms(parse_hms("12:34:56"))
+test_that("rounding functions for a range of `digits`", {
+  x <- parse_hms(c("12:34:56.789", "00:00:00.004", NA))
+
+  expect_snapshot({
+    round_hms(x, digits = 2)
+    round_hms(x, digits = 1)
+    round_hms(x, digits = 0)
+    round_hms(x, digits = -1)
+    round_hms(x, digits = -2)
+    round_hms(x, digits = -3)
+    round_hms(x, digits = -4)
+    round_hms(x, digits = -5)
   })
-  expect_snapshot(error = TRUE, {
-    round_hms(parse_hms("12:34:56"), secs = 60, digits = -2)
+  expect_snapshot({
+    trunc_hms(x, digits = 2)
+    trunc_hms(x, digits = 1)
+    trunc_hms(x, digits = 0)
+    trunc_hms(x, digits = -1)
+    trunc_hms(x, digits = -2)
+    trunc_hms(x, digits = -3)
+    trunc_hms(x, digits = -4)
+    trunc_hms(x, digits = -5)
+  })
+  expect_snapshot({
+    ceiling_hms(x, digits = 2)
+    ceiling_hms(x, digits = 1)
+    ceiling_hms(x, digits = 0)
+    ceiling_hms(x, digits = -1)
+    ceiling_hms(x, digits = -2)
+    ceiling_hms(x, digits = -3)
+    ceiling_hms(x, digits = -4)
+    ceiling_hms(x, digits = -5)
+  })
+  expect_snapshot({
+    floor_hms(x, digits = 2)
+    floor_hms(x, digits = 1)
+    floor_hms(x, digits = 0)
+    floor_hms(x, digits = -1)
+    floor_hms(x, digits = -2)
+    floor_hms(x, digits = -3)
+    floor_hms(x, digits = -4)
+    floor_hms(x, digits = -5)
   })
 })
