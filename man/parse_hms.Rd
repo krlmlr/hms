@@ -39,7 +39,7 @@ as_hms(strptime("01:00:00 PM", format = "\%I:\%M:\%S \%p", tz = "UTC"))
 \dontshow{if (rlang::is_installed("lubridate")) withAutoprint(\{ # examplesIf}
 
 # Durations of more than a day
-as_hms(lubridate::period_to_seconds(lubridate::hms("25:00:00")))
+as_hms(lubridate::hms("25:00:00"))
 \dontshow{\}) # examplesIf}
 parse_hm("12:34")
 }

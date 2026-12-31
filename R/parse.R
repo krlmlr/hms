@@ -26,7 +26,7 @@
 #' @examplesIf rlang::is_installed("lubridate")
 #'
 #' # Durations of more than a day
-#' as_hms(lubridate::period_to_seconds(lubridate::hms("25:00:00")))
+#' as_hms(lubridate::hms("25:00:00"))
 parse_hms <- function(x) {
   parse_time(x, format = "%H:%M:%OS")
 }
