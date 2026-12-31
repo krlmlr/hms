@@ -73,6 +73,9 @@ Use \code{\link[lubridate:with_tz]{lubridate::with_tz()}} and \code{\link[lubrid
 
 Character vectors are parsed with \code{\link[=parse_hms]{parse_hms()}}.
 Periods from lubridate are accepted, unless they have years or months.
+
+For \code{seq()}, give \code{length.out} or \code{along.with} by name, or by position after a non-\code{NULL} \code{by}.
+With \code{by} and a length, an omitted \code{from} or \code{to} is computed from the other one.
 }
 \examples{
 hms(56, 34, 12)

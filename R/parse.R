@@ -11,7 +11,8 @@
 #'
 #' Durations of more than a day, such as `"25:00:00"`, and negative ones result in `NA`.
 #' Parse durations of more than a day with [lubridate::hms()], see the examples.
-#' Do not use it for negative durations, it applies the sign to the hours only.
+#' Do not use it for negative durations,
+#' see <https://github.com/tidyverse/lubridate/issues/511> for the explanation.
 #'
 #' @param x A character vector
 #' @return An object of class [hms].

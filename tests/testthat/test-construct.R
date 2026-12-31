@@ -56,6 +56,8 @@ test_that("zero-length input", {
   expect_identical(hms(days = logical()), hms())
   expect_identical(hms(numeric(), logical()), hms())
   expect_identical(hms(logical(), logical(), logical(), logical()), hms())
+  # The type is checked after recycling to zero length.
+  expect_identical(hms(numeric(), TRUE), hms())
 
   # Empty durations and complex numbers worked before, too.
   expect_identical(hms(hms()), hms())
@@ -65,6 +67,30 @@ test_that("zero-length input", {
   expect_error(hms(seconds = character()), "must be <numeric> or NA")
   expect_error(hms(days = raw(0)), "must be <numeric> or NA")
   expect_error(hms(list()), "must be <numeric> or NA")
+})
+
+test_that("types without arithmetic", {
+  message <- "must be <numeric> or NA"
+  expect_error(hms(NA_character_), message)
+  expect_error(hms(c(NA_character_, NA_character_)), message)
+  expect_error(hms(1, NA_character_), message)
+  expect_error(hms(as.Date(NA)), message)
+  expect_error(hms(as.Date(character())), message)
+  expect_error(hms(.POSIXct(numeric())), message)
+  expect_error(hms(.POSIXct(NA_real_)), message)
+  expect_error(hms(as.POSIXlt(character())), message)
+  expect_error(hms(list(NA)), message)
+  expect_error(hms(sum), message)
+  expect_error(hms(days = environment()), message)
+  expect_error(hms(quote(a)), message)
+})
+
+test_that("missing values of other types", {
+  expect_identical(hms(NA), hms(NA_real_))
+  expect_identical(hms(NA_complex_), hms(NA_real_))
+  # Arithmetic on factors only warns, so that a missing factor worked before.
+  expect_warning(out <- hms(factor(NA)), "factors")
+  expect_identical(out, hms(NA_real_))
 })
 
 test_that("tibbles without columns", {
