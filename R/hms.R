@@ -7,9 +7,7 @@ setOldClass(c("hms", "difftime"))
 #' Supports construction from time values, coercion to and from various data types,
 #' and formatting.  Can be used as a regular column in a data frame.
 #'
-#' In a tibble, a column of `hms` values is displayed in a compact form that depends on all values in the column.
-#' If the hour component of all values is zero, the hours are omitted,
-#' and minutes and seconds are shown as `05'07"`, not as `00:05:07`.
+#' In a tibble, the hours are omitted if they are zero for all values in a column.
 #'
 #' @name hms
 #' @examples
@@ -22,7 +20,6 @@ setOldClass(c("hms", "difftime"))
 #'
 #' as_hms(1)
 #' as_hms("12:34:56")
-#' as_hms("12:34")
 #' as_hms(Sys.time())
 #' as.POSIXct(hms(1))
 #' data.frame(a = hms(1))
@@ -125,15 +122,10 @@ vec_ptype_full.hms <- function(x, ...) {
 #' `as_hms()` is a generic that supports conversions beyond casting.
 #' The default method forwards to [vec_cast()].
 #'
-#' Character vectors of the form `"HH:MM:SS"`, with optional fractional seconds,
-#' or `"HH:MM"` are accepted.
-#' The hours may exceed 24 and may follow a minus sign.
-#' Text that follows a complete time of the form `"HH:MM:SS"` is ignored.
-#' A string that cannot be read as a time raises an error.
-#' See [parse_hms()] for input on a 12-hour clock.
-#'
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
+#'
+#' Character vectors are parsed with [parse_hms()].
 #'
 #' @rdname hms
 #' @param x An object.
