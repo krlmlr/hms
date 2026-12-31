@@ -47,6 +47,11 @@ hms <- function(seconds = NULL, minutes = NULL, hours = NULL, days = NULL) {
     days = days
   )
 
+  # `data_frame()` has its own error for functions, environments, and other non-vectors.
+  if (!all(map_lgl(args, function(x) is.null(x) || vec_is(x)))) {
+    abort_numeric_or_na(error_call)
+  }
+
   args_df <- data_frame(!!!args, .error_call = error_call)
   args[names(args_df)] <- as.list(args_df)
 
@@ -296,6 +301,8 @@ print.hms <- function(x, ...) {
 # Sequence generation -----------------
 
 #' @rdname hms
+#' @details For `seq()`, give `length.out` or `along.with` by name, or by position after a non-`NULL` `by`.
+#'   With `by` and a length, an omitted `from` or `to` is computed from the other one.
 #' @inheritParams base::seq
 #' @export
 seq.hms <- function(
@@ -311,7 +318,11 @@ seq.hms <- function(
     ))
   }
 
+  # Read before the conversions assign to the arguments.
+  from_missing <- missing(from)
+  to_missing <- missing(to)
   from <- vec_cast(as_hms(from), numeric())
+  to <- vec_cast(as_hms(to), numeric())
 
   if (!is.null(by)) {
     if (!(is_hms(by) || inherits(by, "difftime"))) {
@@ -321,29 +332,31 @@ seq.hms <- function(
       ))
     }
     by <- vec_cast(as_hms(by), numeric())
-    # The default `to` conflicts with `by` and a length, an error in the past.
-    # Every other call keeps the default `to`, and with it its result.
-    if (missing(to) && has_seq_length(...)) {
-      return(hms(seq(from, by = by, ...)))
+    # With `by` and a length, the default of an omitted `to` or `from` is one value too many.
+    # Such a call was an error in the past, unless the length was zero.
+    # Every other call keeps the defaults, and with them its result.
+    if ((from_missing || to_missing) && has_seq_length(...)) {
+      # An empty sequence doesn't use `by`, so any single number finds its length.
+      step <- if (length(by) == 1L) by else 1
+      # The empty argument leaves out one end, and keeps unnamed arguments in `...` in their places.
+      out <- if (to_missing) {
+        seq.default(from, , step, ...)
+      } else {
+        seq.default(, to, step, ...)
+      }
+      if (length(by) != 1L && length(out) > 0L) {
+        cli_abort("`by` must be of length 1, not {length(by)}.")
+      }
+      return(hms(out))
     }
-    to <- vec_cast(as_hms(to), numeric())
     return(hms(seq(from, to, by, ...)))
   }
 
-  to <- vec_cast(as_hms(to), numeric())
   hms(seq(from, to, ...))
 }
 
-# Detects a `length.out` or `along.with` that is supplied, also partially matched.
+# R matches `...` to these arguments as `seq.default()` does, by position and by partial name.
 # An empty argument, as in `length.out = `, is missing and is never forced here.
-has_seq_length <- function(...) {
-  nms <- names2(substitute(list(...)))[-1]
-  is_length <- nms != "" &
-    (startsWith("length.out", nms) | startsWith("along.with", nms))
-  for (i in which(is_length)) {
-    if (!eval(call("missing", as.symbol(paste0("..", i))))) {
-      return(TRUE)
-    }
-  }
-  FALSE
+has_seq_length <- function(length.out, along.with, ...) {
+  !missing(length.out) || !missing(along.with)
 }

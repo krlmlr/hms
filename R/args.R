@@ -6,10 +6,7 @@ check_args <- function(args, call = caller_env()) {
 
   valid <- map_lgl(args[!is_null], is_numeric_or_na)
   if (!all(valid)) {
-    cli_abort(
-      "All arguments must be {.cls numeric} or {.val {NA}}",
-      call = call
-    )
+    abort_numeric_or_na(call)
   }
 
   if (!all(diff(which(!is_null)) == 1L)) {
@@ -23,12 +20,14 @@ check_args <- function(args, call = caller_env()) {
 }
 
 is_numeric_or_na <- function(x) {
-  # Zero-length input is valid unless its type gives an unclear error later.
-  # This keeps `logical()`, the empty counterpart of `NA`, and empty durations.
-  # A data frame without columns is a list that gave an empty result before.
-  if (length(x) == 0L) {
-    is_bare_list <- is.list(x) && !is.data.frame(x)
-    return(!(is.character(x) || is.raw(x) || is_bare_list))
-  }
-  is.numeric(x) || all(is.na(x))
+  # These types have no arithmetic, even if empty or all `NA`.
+  # Other classes can bring their own, also when they are stored as character or list.
+  classes <- c("Date", "POSIXt", "list", "numeric_version")
+  no_arithmetic <- inherits(x, classes) ||
+    (!is.object(x) && (is.character(x) || is.raw(x) || is.list(x)))
+  !no_arithmetic && (is.numeric(x) || all(is.na(x)))
+}
+
+abort_numeric_or_na <- function(call) {
+  cli_abort("All arguments must be {.cls numeric} or {.val {NA}}", call = call)
 }

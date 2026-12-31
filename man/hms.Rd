@@ -68,6 +68,9 @@ For \code{hms()}, all arguments must have the same length or be \code{NULL}.  Od
 
 For arguments of type \link{POSIXct} and \link{POSIXlt}, \code{as_hms()} does not perform timezone conversion.
 Use \code{\link[lubridate:with_tz]{lubridate::with_tz()}} and \code{\link[lubridate:force_tz]{lubridate::force_tz()}} as necessary.
+
+For \code{seq()}, give \code{length.out} or \code{along.with} by name, or by position after a non-\code{NULL} \code{by}.
+With \code{by} and a length, an omitted \code{from} or \code{to} is computed from the other one.
 }
 \examples{
 hms(56, 34, 12)
