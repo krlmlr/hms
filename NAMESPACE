@@ -55,7 +55,6 @@ import(rlang)
 import(vctrs)
 importFrom(cli,
   cli_abort,
-  cli_text,
   cli_warn
 )
 importFrom(lifecycle,
