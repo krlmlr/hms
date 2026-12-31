@@ -8,11 +8,10 @@
 #'
 #' @details
 #' Parsing uses [strptime()], see there for details.
-#' Markers of a 12-hour clock such as `"PM"` are not interpreted,
-#' use [strptime()] directly for such input.
 #'
-#' Durations of more than a day, such as `"25:00:00"`, result in `NA`.
-#' Parse them with [lubridate::hms()], see the examples.
+#' Durations of more than a day, such as `"25:00:00"`, and negative ones result in `NA`.
+#' Parse durations of more than a day with [lubridate::hms()], see the examples.
+#' Do not use it for negative durations, it applies the sign to the hours only.
 #'
 #' @param x A character vector
 #' @return An object of class [hms].

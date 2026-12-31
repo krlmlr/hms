@@ -25,11 +25,10 @@ These functions convert character vectors to objects of the \link{hms} class.
 }
 \details{
 Parsing uses \code{\link[=strptime]{strptime()}}, see there for details.
-Markers of a 12-hour clock such as \code{"PM"} are not interpreted,
-use \code{\link[=strptime]{strptime()}} directly for such input.
 
-Durations of more than a day, such as \code{"25:00:00"}, result in \code{NA}.
-Parse them with \code{\link[lubridate:hms]{lubridate::hms()}}, see the examples.
+Durations of more than a day, such as \code{"25:00:00"}, and negative ones result in \code{NA}.
+Parse durations of more than a day with \code{\link[lubridate:hms]{lubridate::hms()}}, see the examples.
+Do not use it for negative durations, it applies the sign to the hours only.
 }
 \examples{
 parse_hms("12:34:56")
