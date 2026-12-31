@@ -126,7 +126,7 @@ vec_ptype_full.hms <- function(x, ...) {
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
 #'
 #' Character vectors are parsed with [parse_hms()].
-#' Periods from lubridate are accepted, too.
+#' Periods from lubridate are accepted, unless they have years or months.
 #'
 #' @rdname hms
 #' @param x An object.
