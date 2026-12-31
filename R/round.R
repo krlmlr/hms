@@ -52,23 +52,23 @@ floor_hms <- function(x, secs = NULL, digits = NULL) {
   vec_restore(floor(as.numeric(x) / secs) * secs, x)
 }
 
-secs_or_digits <- function(secs, digits) {
+secs_or_digits <- function(secs, digits, call = caller_env()) {
   if (is.null(digits)) {
     if (is.null(secs)) {
-      abort("Exactly one of `secs` or `digits` is required.")
+      abort("Exactly one of `secs` or `digits` is required.", call = call)
     }
 
     return(secs)
   }
 
   if (!is.null(secs)) {
-    abort("Exactly one of `secs` or `digits` is required.")
+    abort("Exactly one of `secs` or `digits` is required.", call = call)
   }
 
   # Unlike digits_to_secs(), infinite and classed `digits` are passed on,
   # because the rounding functions have always returned a value for some.
   if (!is_integerish(digits, n = 1) || is.na(digits)) {
-    abort_digits()
+    abort_digits(call = call)
   }
 
   digits_to_secs_impl(digits)
@@ -148,6 +148,6 @@ digits_to_secs_impl <- function(digits) {
   secs
 }
 
-abort_digits <- function() {
-  abort("`digits` must be a single whole number.")
+abort_digits <- function(call = caller_env()) {
+  abort("`digits` must be a single whole number.", call = call)
 }
