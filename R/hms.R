@@ -138,7 +138,12 @@ as_hms <- function(x, ...) {
 
 #' @export
 as_hms.default <- function(x, ...) {
-  vec_cast(x, new_hms())
+  out <- vec_cast(x, new_hms())
+  # vctrs casts a logical vector of NA values itself and drops the names.
+  if (is.logical(x) && !is.null(names(x))) {
+    out <- vec_set_names(out, names(x))
+  }
+  out
 }
 
 #' Deprecated as.hms()

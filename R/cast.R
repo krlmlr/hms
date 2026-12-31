@@ -20,16 +20,19 @@ vec_cast.hms.hms <- function(x, to, ...) x
 #' @method vec_cast.hms difftime
 #' @export
 vec_cast.hms.difftime <- function(x, to, ...) {
+  nms <- names(x)
   units(x) <- "secs"
-  new_hms(as.numeric(vec_data(x)))
+  new_hms(vec_set_names(as.numeric(vec_data(x)), nms))
 }
 
 #' @method vec_cast.difftime hms
 #' @export
 vec_cast.difftime.hms <- function(x, to, ...) {
+  nms <- names(x)
   # as.difftime() doesn't change the class
   class(x) <- "difftime"
-  vec_cast(x, to, ...)
+  # Converting the units drops the names.
+  vec_set_names(vec_cast(x, to, ...), nms)
 }
 
 #' @method vec_cast.hms POSIXct
@@ -41,13 +44,21 @@ vec_cast.hms.POSIXct <- function(x, to, ...) {
 #' @method vec_cast.POSIXct hms
 #' @export
 vec_cast.POSIXct.hms <- function(x, to, ...) {
-  structure(as.numeric(x), tzone = "UTC", class = c("POSIXct", "POSIXt"))
+  secs <- vec_set_names(as.numeric(x), names(x))
+  structure(secs, tzone = "UTC", class = c("POSIXct", "POSIXt"))
 }
 
 #' @method vec_cast.hms POSIXlt
 #' @export
 vec_cast.hms.POSIXlt <- function(x, to, ...) {
-  hms(x$sec, x$min, x$hour)
+  out <- hms(x$sec, x$min, x$hour)
+  # The names of a POSIXlt vector are stored in its year component.
+  nms <- names(x$year)
+  # Components of a manually modified POSIXlt vector can differ in length.
+  if (length(nms) == length(out)) {
+    out <- vec_set_names(out, nms)
+  }
+  out
 }
 
 #' @method vec_cast.POSIXlt hms
@@ -72,7 +83,9 @@ vec_cast.hms.integer <- function(x, to, ...) {
 
 #' @method vec_cast.integer hms
 #' @export
-vec_cast.integer.hms <- function(x, to, ...) as.integer(vec_data(x))
+vec_cast.integer.hms <- function(x, to, ...) {
+  vec_set_names(as.integer(vec_data(x)), names(x))
+}
 
 #' @method vec_cast.hms character
 #' @export
@@ -80,12 +93,14 @@ vec_cast.hms.character <- function(x, to, ..., call = caller_env()) {
   ret <- parse_hms(x)
   lossy <- is.na(ret) & !is.na(x)
   abort_lossy_cast(x, to, ..., lossy = lossy, call = call)
-  ret
+  vec_set_names(ret, names(x))
 }
 
 #' @method vec_cast.character hms
 #' @export
-vec_cast.character.hms <- function(x, to, ...) format_hms(x)
+vec_cast.character.hms <- function(x, to, ...) {
+  vec_set_names(format_hms(x), names(x))
+}
 
 # Requires vctrs > 0.1.0
 vec_default_cast <- NULL
