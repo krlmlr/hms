@@ -7,9 +7,7 @@ setOldClass(c("hms", "difftime"))
 #' Supports construction from time values, coercion to and from various data types,
 #' and formatting.  Can be used as a regular column in a data frame.
 #'
-#' In a tibble, a column of `hms` values is displayed in a compact form that depends on all values in the column.
-#' If the hour component of all values is zero, the hours are omitted,
-#' and minutes and seconds are shown as `05'07"`, not as `00:05:07`.
+#' In a tibble, the hours are omitted if they are zero for all values in a column.
 #'
 #' @name hms
 #' @examples
@@ -127,9 +125,7 @@ vec_ptype_full.hms <- function(x, ...) {
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
 #'
-#' Character vectors are parsed with [parse_hms()],
-#' and a value that cannot be parsed is an error.
-#' See there for the accepted format and for input on a 12-hour clock.
+#' Character vectors are parsed with [parse_hms()].
 #'
 #' @rdname hms
 #' @param x An object.
