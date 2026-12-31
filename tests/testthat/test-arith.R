@@ -17,11 +17,19 @@ test_that("arithmetics work", {
     as.POSIXct("2016-03-31 01:00:00")
   )
 
-  expect_difftime_equal(hms(1) + hms(2), hms(3))
-  expect_difftime_equal(hms(1) - hms(2), hms(-1))
-  expect_difftime_equal(2 * hms(1), hms(2))
-  expect_difftime_equal(hms(hours = 1) / 2, hms(minutes = 30))
-  expect_difftime_equal(-hms(1), hms(-1))
+  if (getRversion() < "4.1") {
+    expect_difftime_equal(hms(1) + hms(2), hms(3))
+    expect_difftime_equal(hms(1) - hms(2), hms(-1))
+    expect_difftime_equal(2 * hms(1), hms(2))
+    expect_difftime_equal(hms(hours = 1) / 2, hms(minutes = 30))
+    expect_difftime_equal(-hms(1), hms(-1))
+  } else {
+    expect_hms_equal(hms(1) + hms(2), hms(3))
+    expect_hms_equal(hms(1) - hms(2), hms(-1))
+    expect_hms_equal(2 * hms(1), hms(2))
+    expect_hms_equal(hms(hours = 1) / 2, hms(minutes = 30))
+    expect_hms_equal(-hms(1), hms(-1))
+  }
 })
 
 test_that("component extraction work", {
