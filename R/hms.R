@@ -126,6 +126,7 @@ vec_ptype_full.hms <- function(x, ...) {
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
 #'
 #' Character vectors are parsed with [parse_hms()].
+#' Periods from lubridate are accepted, unless they have years or months.
 #'
 #' @rdname hms
 #' @param x An object.
@@ -144,6 +145,20 @@ as_hms.default <- function(x, ...) {
     out <- vec_set_names(out, names(x))
   }
   out
+}
+
+#' @export
+as_hms.Period <- function(x, ...) {
+  secs <- lubridate::period_to_seconds(x)
+  # Years and months have no fixed length, lubridate only estimates them.
+  # A missing value has no seconds either, and stays missing.
+  if (any(!is.na(secs) & (x@year != 0 | x@month != 0))) {
+    cli_abort(
+      "Can't convert periods with years or months, their length isn't fixed.",
+      call = quote(as_hms())
+    )
+  }
+  set_names_if_any(new_hms(secs), names(x))
 }
 
 #' Deprecated as.hms()
