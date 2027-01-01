@@ -7,6 +7,8 @@ setOldClass(c("hms", "difftime"))
 #' Supports construction from time values, coercion to and from various data types,
 #' and formatting.  Can be used as a regular column in a data frame.
 #'
+#' In a tibble, the hours are omitted if they are zero for all values in a column.
+#'
 #' @name hms
 #' @examples
 #' hms(56, 34, 12)
@@ -123,6 +125,9 @@ vec_ptype_full.hms <- function(x, ...) {
 #' For arguments of type [POSIXct] and [POSIXlt], `as_hms()` does not perform timezone conversion.
 #' Use [lubridate::with_tz()] and [lubridate::force_tz()] as necessary.
 #'
+#' Character vectors are parsed with [parse_hms()].
+#' Periods from lubridate are accepted, unless they have years or months.
+#'
 #' @rdname hms
 #' @param x An object.
 #' @export
@@ -134,7 +139,26 @@ as_hms <- function(x, ...) {
 
 #' @export
 as_hms.default <- function(x, ...) {
-  vec_cast(x, new_hms())
+  out <- vec_cast(x, new_hms())
+  # vctrs casts a logical vector of NA values itself and drops the names.
+  if (is.logical(x) && !is.null(names(x))) {
+    out <- vec_set_names(out, names(x))
+  }
+  out
+}
+
+#' @export
+as_hms.Period <- function(x, ...) {
+  secs <- lubridate::period_to_seconds(x)
+  # Years and months have no fixed length, lubridate only estimates them.
+  # A missing value has no seconds either, and stays missing.
+  if (any(!is.na(secs) & (x@year != 0 | x@month != 0))) {
+    cli_abort(
+      "Can't convert periods with years or months, their length isn't fixed.",
+      call = quote(as_hms())
+    )
+  }
+  set_names_if_any(new_hms(secs), names(x))
 }
 
 #' Deprecated as.hms()
@@ -209,6 +233,10 @@ as.character.hms <- function(x, ...) {
 }
 
 format_hms <- function(x) {
+  if (length(x) == 0L) {
+    return(character())
+  }
+
   xx <- decompose(x)
 
   ifelse(
@@ -275,23 +303,26 @@ c.hms <- function(x, ...) {
 #' @rdname hms
 #' @export
 format.hms <- function(x, ...) {
-  if (length(x) == 0L) {
-    "hms()"
-  } else {
-    format(as.character(x), justify = "right")
-  }
+  format(as.character(x), justify = "right")
 }
 
 #' @rdname hms
 #' @export
 print.hms <- function(x, ...) {
-  cat(format(x), sep = "\n")
+  if (length(x) == 0L) {
+    # format() returns one string per element, nothing to show here.
+    cat("hms()\n")
+  } else {
+    cat(format(x), sep = "\n")
+  }
   invisible(x)
 }
 
 # Sequence generation -----------------
 
 #' @rdname hms
+#' @details For `seq()`, give `length.out` or `along.with` by name, or by position after a non-`NULL` `by`.
+#'   With `by` and a length, an omitted `from` or `to` is computed from the other one.
 #' @inheritParams base::seq
 #' @export
 seq.hms <- function(
@@ -307,6 +338,9 @@ seq.hms <- function(
     ))
   }
 
+  # Read before the conversions assign to the arguments.
+  from_missing <- missing(from)
+  to_missing <- missing(to)
   from <- vec_cast(as_hms(from), numeric())
   to <- vec_cast(as_hms(to), numeric())
 
@@ -318,8 +352,31 @@ seq.hms <- function(
       ))
     }
     by <- vec_cast(as_hms(by), numeric())
+    # With `by` and a length, the default of an omitted `to` or `from` is one value too many.
+    # Such a call was an error in the past, unless the length was zero.
+    # Every other call keeps the defaults, and with them its result.
+    if ((from_missing || to_missing) && has_seq_length(...)) {
+      # An empty sequence doesn't use `by`, so any single number finds its length.
+      step <- if (length(by) == 1L) by else 1
+      # The empty argument leaves out one end, and keeps unnamed arguments in `...` in their places.
+      out <- if (to_missing) {
+        seq.default(from, , step, ...)
+      } else {
+        seq.default(, to, step, ...)
+      }
+      if (length(by) != 1L && length(out) > 0L) {
+        cli_abort("`by` must be of length 1, not {length(by)}.")
+      }
+      return(hms(out))
+    }
     return(hms(seq(from, to, by, ...)))
   }
 
   hms(seq(from, to, ...))
+}
+
+# R matches `...` to these arguments as `seq.default()` does, by position and by partial name.
+# An empty argument, as in `length.out = `, is missing and is never forced here.
+has_seq_length <- function(length.out, along.with, ...) {
+  !missing(length.out) || !missing(along.with)
 }

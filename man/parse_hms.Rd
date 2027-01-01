@@ -23,8 +23,24 @@ These functions convert character vectors to objects of the \link{hms} class.
 
 \code{parse_hm()} accepts values of the form \code{"HH:MM"}.
 }
+\details{
+Parsing uses \code{\link[=strptime]{strptime()}}, see there for details.
+
+Durations of more than a day, such as \code{"25:00:00"}, and negative ones result in \code{NA}.
+Parse durations of more than a day with \code{\link[lubridate:hms]{lubridate::hms()}}, see the examples.
+Do not use it for negative durations,
+see \url{https://github.com/tidyverse/lubridate/issues/511} for the explanation.
+}
 \examples{
 parse_hms("12:34:56")
 parse_hms("12:34:56.789")
+
+# Input on a 12-hour clock
+as_hms(strptime("01:00:00 PM", format = "\%I:\%M:\%S \%p", tz = "UTC"))
+\dontshow{if (rlang::is_installed("lubridate")) withAutoprint(\{ # examplesIf}
+
+# Durations of more than a day
+as_hms(lubridate::hms("25:00:00"))
+\dontshow{\}) # examplesIf}
 parse_hm("12:34")
 }

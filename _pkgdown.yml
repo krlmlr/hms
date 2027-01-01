@@ -17,6 +17,9 @@ template:
 development:
   mode: auto
 
+news:
+  cran_dates: false
+
 home:
   links:
   - text: Learn more
@@ -34,6 +37,7 @@ reference:
 - title: Utilities
   contents:
   - round_hms
+  - digits_to_secs
 - title: Package documentation
   contents:
   - hms-package
