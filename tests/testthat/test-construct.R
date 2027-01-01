@@ -47,7 +47,72 @@ test_that("bad input", {
     hms(seconds = 1:5, minutes = 6:10, hours = 11:17),
     "recycle"
   )
-  expect_error(hms("05:00"), cli_text("must be {.cls numeric}"))
+  expect_error(hms("05:00"), "must be <numeric> or NA")
+})
+
+test_that("zero-length input", {
+  # A zero-length logical is the empty counterpart of `NA`.
+  expect_identical(hms(logical()), hms())
+  expect_identical(hms(days = logical()), hms())
+  expect_identical(hms(numeric(), logical()), hms())
+  expect_identical(hms(logical(), logical(), logical(), logical()), hms())
+  # The type is checked after recycling to zero length.
+  expect_identical(hms(numeric(), TRUE), hms())
+
+  # Empty durations and complex numbers worked before, too.
+  expect_identical(hms(hms()), hms())
+  expect_identical(hms(as.difftime(numeric(), units = "secs")), hms())
+  expect_identical(hms(complex()), hms())
+
+  expect_error(hms(seconds = character()), "must be <numeric> or NA")
+  expect_error(hms(days = raw(0)), "must be <numeric> or NA")
+  expect_error(hms(list()), "must be <numeric> or NA")
+})
+
+test_that("types without arithmetic", {
+  message <- "must be <numeric> or NA"
+  expect_error(hms(NA_character_), message)
+  expect_error(hms(c(NA_character_, NA_character_)), message)
+  expect_error(hms(1, NA_character_), message)
+  expect_error(hms(as.Date(NA)), message)
+  expect_error(hms(as.Date(character())), message)
+  expect_error(hms(.POSIXct(numeric())), message)
+  expect_error(hms(.POSIXct(NA_real_)), message)
+  expect_error(hms(as.POSIXlt(character())), message)
+  expect_error(hms(list(NA)), message)
+})
+
+test_that("a class derived from a date can bring its own arithmetic", {
+  registerS3method("Ops", "hms_test_date", function(e1, e2) {
+    get(.Generic)(as.numeric(unclass(e1)), as.numeric(unclass(e2)))
+  })
+  x <- structure(NA_real_, class = c("hms_test_date", "Date"))
+  expect_identical(hms(x), hms(NA_real_))
+})
+
+test_that("missing values of other types", {
+  expect_identical(hms(NA), hms(NA_real_))
+  expect_identical(hms(NA_complex_), hms(NA_real_))
+  # Arithmetic on factors only warns, so that a missing factor worked before.
+  expect_warning(out <- hms(factor(NA)), "factors")
+  expect_identical(out, hms(NA_real_))
+})
+
+test_that("tibbles without columns", {
+  skip_if_not_installed("tibble")
+  expect_identical(hms(tibble::tibble()), hms())
+})
+
+test_that("data frames without columns", {
+  # A zero-length data frame is a list, and it gave an empty result before.
+  expect_identical(hms(data.frame()), hms())
+  expect_identical(hms(1, data.frame()), hms())
+  expect_identical(hms(data.frame(), 1), hms())
+  expect_identical(hms(days = data.frame()), hms())
+  expect_identical(hms(data.frame()[1:3, ]), hms())
+
+  # A zero-length list that isn't a data frame never worked.
+  expect_error(hms(1, list()), "must be <numeric> or NA")
 })
 
 test_that("is.hms()", {

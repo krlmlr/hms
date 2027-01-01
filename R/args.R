@@ -23,5 +23,8 @@ check_args <- function(args, call = caller_env()) {
 }
 
 is_numeric_or_na <- function(x) {
-  is.numeric(x) || all(is.na(x))
+  # These types have no arithmetic, even if empty or all `NA`.
+  # A class derived from them can bring its own, and is not listed.
+  no_arithmetic <- c("character", "raw", "list", "Date", "POSIXct", "POSIXlt")
+  !(class(x)[[1]] %in% no_arithmetic) && (is.numeric(x) || all(is.na(x)))
 }
